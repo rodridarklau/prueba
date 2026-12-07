@@ -1,9 +1,12 @@
 # Laboratorio 4 de Computación Numérica
 
 **Sistema frontal de junio de 2023 en la Región del Maule, Chile**<br>
-**Estudiante:** Rodrigo Retamal<br>
-**Carrera:** Ingeniería Civil Informática<br>
-**Universidad:** Universidad Católica del Maule
+**Integrantes:** Rodrigo Retamal y Kevin Villarroel<br>
+**Asignatura:** Computación Numérica<br>
+**Universidad:** Universidad Católica del Maule<br>
+**Carrera informada por Rodrigo Retamal:** Ingeniería Civil Informática
+
+La identificación conjunta indica los integrantes declarados para la entrega. La transcripción, la implementación, la redacción y las verificaciones que se detallan en la declaración de IA se realizaron con asistencia de Codex. La revisión personal y los aportes individuales deberán documentarse a partir de lo que cada integrante haya hecho. El permiso docente para una entrega en pareja está pendiente de confirmar.
 
 ## Introducción
 
@@ -459,10 +462,11 @@ El exceso de caudal integrado por Simpson 1/3 equivale a **2388.1113 Mm³**. Baj
 | N° | Pregunta e inciso | Herramienta y modelo | Prompt textual | Qué se utilizó de la respuesta | Cómo se verificó |
 |---|---|---|---|---|---|
 | 1 | P1.1–P1.4, P2.1–P2.4, P3.1–P3.4, P4.1–P4.5, P5.1–P5.4 y documentación, datos, pruebas e historial | OpenAI Codex, GPT-6 | [Texto íntegro del prompt 1](#prompt-1-texto-íntegro) | Transcripción, implementación, cálculos, gráficos, análisis de las limitaciones y redacción | Codex contrastó las tablas con el PDF, comparó Newton con Lagrange racional, verificó Vandermonde con NumPy, integró bases cardinales con fracciones exactas para comprobar los pesos y regeneró los resultados con pruebas automatizadas. La revisión manual del estudiante queda pendiente. |
+| 2 | Preparación de la publicación, documentación y verificación del repositorio | OpenAI Codex, GPT-6 | [Solicitud de publicación](#prompt-2-solicitud-de-publicación) | Actualización del nombre de destino y de la identificación, revisión de exclusiones y del historial, configuración del remoto y validación previa | Codex ejecutó los cinco módulos y las pruebas, cotejó las salidas con el informe y consultó las referencias de GitHub. La publicación quedó detenida al encontrar un correo directo en los metadatos de los commits que no figura en el perfil público. |
 
 **Límite observado.** Una interpretación asistida que usara el término adicional de Newton como garantía de mejora sería engañosa con estos datos. La comprobación contra $82.4000$ mm muestra que añadirlo eleva el error absoluto de $0.5100$ a $1.0100$ mm. En este caso, el nodo adicional cambia el interpolante y empeora la estimación. La regularidad necesaria para convertir el término en un control del error requiere información adicional de la función.
 
-**Comprobaciones personales propuestas.** Las verificaciones documentadas arriba las ejecutó Codex. Para una revisión propia antes de entregar:
+**Comprobaciones personales propuestas.** Las verificaciones documentadas arriba las ejecutó Codex. Cada integrante puede registrar una revisión propia antes de entregar:
 
 1. Rehacer $f[39,42,45]$, evaluar la forma regresiva en $48$ h y comparar los signos de ambos errores.
 2. Reproducir un paso de eliminación gaussiana, evaluar Lagrange en $2.5$ días y convertir la raíz interior del cúbico a hora GMT.
@@ -1108,3 +1112,167 @@ El objetivo no es aparentar que el trabajo está terminado, sino obtener un labo
 
 Comienza ahora inspeccionando el documento y el estado actual del proyecto. Después ejecuta el plan completo de desarrollo y validación dentro de los permisos disponibles.
 ````
+
+### Prompt 2. Solicitud de publicación
+
+La transcripción omite la ruta absoluta del equipo para la versión compartible.
+
+~~~~text
+Quiero que ejecutes la fase de publicación del Laboratorio 4 de Computación Numérica en GitHub.
+
+
+
+Te autorizo expresamente a configurar el remoto y realizar el push del proyecto al siguiente repositorio existente:
+
+
+
+[https://github.com/rodridarklau/computacionnumerica_lab4_rodrigoretamal_kevinvillarroel](https://github.com/rodridarklau/computacionnumerica_lab4_rodrigoretamal_kevinvillarroel)
+
+
+
+URL remota Git:
+
+
+
+[https://github.com/rodridarklau/computacionnumerica_lab4_rodrigoretamal_kevinvillarroel.git](https://github.com/rodridarklau/computacionnumerica_lab4_rodrigoretamal_kevinvillarroel.git)
+
+
+
+El proyecto local que desarrollaste se encuentra en:
+
+
+
+[ruta local omitida de la declaración pública]
+
+## 1. Preparación del proyecto
+
+- Localiza el repositorio local correcto.
+- Verifica que estás trabajando sobre la carpeta que contiene el laboratorio completo y su historial Git.
+- Conserva los nueve commits existentes y cualquier commit posterior legítimo.
+- No inicialices nuevamente Git.
+- No crees otro repositorio.
+- No modifiques los algoritmos ni los resultados matemáticos previamente validados.
+- Actualiza las referencias al nombre del repositorio para que coincidan con el destino indicado.
+- Considera que los integrantes del proyecto son Rodrigo Retamal y Kevin Villarroel. Actualiza la identificación del README y del informe conforme a las contribuciones reales, sin inventar información académica ni atribuir trabajo que no se haya realizado.
+- No inventes la autorización docente para una entrega en pareja.
+
+## 2. Verificación previa a la publicación
+
+Antes de realizar el push:
+
+- Ejecuta los cinco scripts.
+- Ejecuta todas las pruebas automatizadas.
+- Comprueba que el informe coincide con los resultados generados.
+- Verifica que los gráficos y las tablas estén incluidos.
+- Comprueba que las referencias Markdown utilicen rutas relativas.
+- Revisa el README y sus instrucciones de ejecución.
+- Conserva la declaración completa y transparente del uso de inteligencia artificial.
+- Registra este prompt de publicación en la declaración de IA cuando corresponda.
+
+Revisa todos los archivos y el historial que serán publicados para evitar exponer:
+
+- Credenciales y tokens.
+- Contraseñas.
+- Datos personales sensibles.
+- Archivos .env.
+- Entornos virtuales.
+- Archivos temporales.
+- Cachés de Python.
+- Configuraciones privadas del computador.
+
+Comprueba que el archivo .gitignore funcione correctamente.
+
+
+
+Si detectas información sensible en el historial, detén la publicación e informa del problema.
+
+## 3. Configuración de GitHub
+
+Ejecuta las siguientes comprobaciones:
+```lua
+git rev-parse --show-toplevel
+git status
+git remote -v
+git branch
+git log --oneline
+```
+
+Si no existe un remoto origin, configúralo mediante:
+```csharp
+git remote add origin https://github.com/rodridarklau/computacionnumerica_lab4_rodrigoretamal_kevinvillarroel.git
+```
+
+Si ya existe un origin, comprueba su destino antes de modificarlo y conserva cualquier configuración anterior que sea relevante.
+
+
+
+Verifica el estado remoto mediante:
+```
+git ls-remote origin
+git fetch origin
+```
+
+Si el repositorio remoto está vacío, publica directamente la rama main.
+
+
+
+Si contiene commits o archivos inesperados, no sobrescribas su contenido ni fuerces el push. Informa del conflicto antes de continuar.
+
+
+
+Realiza un commit descriptivo para las modificaciones de documentación que sean necesarias.
+
+
+
+Finalmente, ejecuta:
+```
+git push -u origin main
+```
+
+No utilices force push, squash de los commits existentes, reset destructivo ni modificaciones artificiales del historial.
+
+## 4. Verificación posterior al push
+
+Comprueba que:
+
+- El proyecto se encuentra en el repositorio remoto correcto.
+- La rama principal es main.
+- Todos los commits originales se conservan.
+- El SHA remoto coincide con el último commit local.
+- Los archivos del laboratorio están directamente en la raíz del repositorio, sin una carpeta contenedora innecesaria.
+- El README se visualiza correctamente.
+- El informe académico está disponible.
+- Los datos CSV, scripts, gráficos, resultados y pruebas están publicados.
+- No existen cambios locales pendientes de subir.
+
+Realiza una clonación temporal del repositorio remoto y comprueba que las instrucciones del README permiten reproducir el laboratorio.
+
+## 5. Entrega del reporte final
+
+Al terminar, entrégame:
+
+- URL definitiva del repositorio.
+- URL del README.
+- URL del informe académico.
+- Cantidad de archivos publicados.
+- Cantidad de commits.
+- SHA del último commit.
+- Resultados de las pruebas.
+- Estado de sincronización entre Git local y GitHub.
+- Problemas encontrados y soluciones aplicadas.
+- Requisitos académicos que todavía dependan de mi revisión personal.
+
+No te limites a explicarme los comandos. Ejecútalos directamente utilizando la terminal y verifica que la publicación se haya realizado correctamente.
+
+
+
+No declares que el push fue exitoso sin comprobarlo.
+
+
+
+No modifiques la visibilidad ni los permisos del repositorio.
+
+
+
+Comienza ahora.
+~~~~

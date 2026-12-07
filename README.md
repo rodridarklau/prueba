@@ -1,6 +1,7 @@
 # Laboratorio 4 de Computación Numérica
 
-**Rodrigo Retamal** · Ingeniería Civil Informática · Universidad Católica del Maule
+**Integrantes:** Rodrigo Retamal y Kevin Villarroel<br>
+**Asignatura:** Computación Numérica · Universidad Católica del Maule
 
 Análisis del sistema frontal de junio de 2023 en la Región del Maule, Chile. La lluvia acumulada permite reconstruir una lectura faltante y estimar intensidades y volúmenes. El caudal medio diario permite estimar el máximo de la crecida y comparar el volumen que pasó por el río con cuatro reglas de integración.
 
@@ -15,7 +16,7 @@ Análisis del sistema frontal de junio de 2023 en la Región del Maule, Chile. L
 ## Estructura
 
 ```text
-computacionnumerica_lab4_rodrigoretamal/
+computacionnumerica_lab4_rodrigoretamal_kevinvillarroel/
 ├── README.md
 ├── informe.md
 ├── auditoria.md
@@ -59,4 +60,6 @@ Si ya están instaladas las versiones indicadas, se puede usar `python` en lugar
 
 ## Herramientas de IA
 
-- **OpenAI Codex (GPT-6).** Asistió en la transcripción, los algoritmos, el análisis matemático, las pruebas y la redacción. El prompt íntegro y el alcance de la verificación están en el [informe](informe.md#prompts-utilizados).
+- **OpenAI Codex (GPT-6).** Asistió en la transcripción, los algoritmos, el análisis matemático, las pruebas, la redacción y la preparación para publicar. Los prompts y el alcance de las verificaciones están en el [informe](informe.md#prompts-utilizados).
+
+El enunciado establece una entrega individual. La autorización docente para presentar este trabajo en pareja y las verificaciones personales de cada integrante quedan pendientes de confirmar.
