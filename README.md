@@ -1,0 +1,62 @@
+# Laboratorio 4 de Computación Numérica
+
+**Rodrigo Retamal** · Ingeniería Civil Informática · Universidad Católica del Maule
+
+Análisis del sistema frontal de junio de 2023 en la Región del Maule, Chile. La lluvia acumulada permite reconstruir una lectura faltante y estimar intensidades y volúmenes. El caudal medio diario permite estimar el máximo de la crecida y comparar el volumen que pasó por el río con cuatro reglas de integración.
+
+[Informe con los 21 incisos](informe.md) · [Tablas](results/tablas/) · [Gráficos](results/graficos/) · [Auditoría de la rúbrica](auditoria.md)
+
+## Datos y objetivos
+
+- **Talca.** Tabla 1 del enunciado, basada en precipitación estimada por ERA5 y distribuida por Open-Meteo. Contiene 33 posiciones cada 3 h entre 0 y 96 h, con un valor vacío en `t = 48 h`. Un CSV separado contiene el valor de respaldo y las dos lecturas horarias adicionales.
+- **Maule cerca de Constitución.** Tabla 2 del enunciado, con 31 caudales medios diarios modelados por GloFAS y distribuidos por Open-Meteo. Fechas del 15 de junio al 15 de julio de 2023 en GMT.
+- **Objetivos.** Reconstruir la lluvia faltante mediante diferencias divididas, estimar el peak con Vandermonde y Lagrange, aplicar diferencias centrales de tres puntos, integrar caudal con reglas de Newton-Cotes y convertir láminas de lluvia a volúmenes.
+
+## Estructura
+
+```text
+computacionnumerica_lab4_rodrigoretamal/
+├── README.md
+├── informe.md
+├── auditoria.md
+├── requirements.txt
+├── .gitignore
+├── data/                 # Tablas del PDF y lluvia adicional
+├── src/
+│   ├── p1_newton.py
+│   ├── p2_vandermonde_lagrange.py
+│   ├── p3_derivacion.py
+│   ├── p4_integracion.py
+│   ├── p5_volumenes.py
+│   └── datos.py          # Lectura, unidades y salida
+├── results/
+│   ├── tablas/           # CSV con unidades y cuatro decimales
+│   └── graficos/         # PNG de 300 DPI
+└── tests/                # Métodos, unidades, regeneración e informe
+```
+
+## Ejecución
+
+Se comprobó con **Python 3.14.8 en Windows**, NumPy 2.5.5 y Matplotlib 3.11.2. Los algoritmos están implementados en Python. NumPy verifica la solución de Vandermonde y Matplotlib genera los gráficos.
+
+Desde la raíz del repositorio, estos comandos de PowerShell crean un entorno local, instalan las dependencias, ejecutan las cinco preguntas y corren las pruebas.
+
+```powershell
+python --version
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+$env:MPLCONFIGDIR = Join-Path (Get-Location).Path '.mplconfig'
+.\.venv\Scripts\python.exe -X utf8 -m src.p1_newton
+.\.venv\Scripts\python.exe -X utf8 -m src.p2_vandermonde_lagrange
+.\.venv\Scripts\python.exe -X utf8 -m src.p3_derivacion
+.\.venv\Scripts\python.exe -X utf8 -m src.p4_integracion
+.\.venv\Scripts\python.exe -X utf8 -m src.p5_volumenes
+.\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v
+```
+
+Si ya están instaladas las versiones indicadas, se puede usar `python` en lugar de `.\.venv\Scripts\python.exe`. Los módulos sobrescriben las tablas y los gráficos correspondientes en [results/](results/). Cada tabla conserva punto decimal y unidades en su encabezado o en una columna dedicada.
+
+## Herramientas de IA
+
+- **OpenAI Codex (GPT-6).** Asistió en la transcripción, los algoritmos, el análisis matemático, las pruebas y la redacción. El prompt íntegro y el alcance de la verificación están en el [informe](informe.md#prompts-utilizados).
