@@ -22,6 +22,7 @@ computacionnumerica_lab4_rodrigoretamal_kevinvillarroel/
 ├── auditoria.md
 ├── requirements.txt
 ├── .gitignore
+├── .gitattributes       # Finales LF en los CSV generados
 ├── data/                 # Tablas del PDF y lluvia adicional
 ├── src/
 │   ├── p1_newton.py
@@ -56,7 +57,7 @@ $env:MPLCONFIGDIR = Join-Path (Get-Location).Path '.mplconfig'
 .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v
 ```
 
-Si ya están instaladas las versiones indicadas, se puede usar `python` en lugar de `.\.venv\Scripts\python.exe`. Los módulos sobrescriben las tablas y los gráficos correspondientes en [results/](results/). Cada tabla conserva punto decimal y unidades en su encabezado o en una columna dedicada.
+Si ya están instaladas las versiones indicadas, se puede usar `python` en lugar de `.\.venv\Scripts\python.exe`. Los módulos sobrescriben las tablas y los gráficos correspondientes en [results/](results/). Cada tabla usa punto decimal y tiene las unidades en su encabezado o en una columna dedicada. Los CSV generados usan finales de línea LF también al clonarse en Windows.
 
 ## Herramientas de IA
 
