@@ -81,6 +81,9 @@ def main():
           f"en t = {resultado['maximo_lluvia'][0]} h")
     print(f"En t = 78 h y h = 1 h: {resultado['menor_paso'][-1]:.4f} mm/h | "
           f"Volumen máximo por hora: {resultado['volumen_maximo_m3_h']:.4f} m³/h")
+    intensidad_78 = lluvia[-1][-1]
+    disminucion = intensidad_78 - resultado["menor_paso"][-1]
+    print(f"Disminución al usar h = 1 h: {disminucion:.4f} mm/h ({100 * disminucion / intensidad_78:.4f} %)")
 
 
 if __name__ == "__main__":

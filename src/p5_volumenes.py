@@ -41,6 +41,7 @@ def main():
           f"Equivalencia: {resultado['piscinas']:.4f} piscinas")
     for fecha, _, _, estimado, respaldo, cambio in resultado["dias"]:
         print(f"{fecha} | Estimado: {estimado:.4f} mm | Respaldo: {respaldo:.4f} mm | Cambio: {cambio:+.4f} mm")
+    print(f"Total de ambos días por cualquiera de los métodos: {resultado['acumulada_dias_23_24_mm']:.4f} mm")
 
 
 if __name__ == "__main__":

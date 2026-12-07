@@ -82,6 +82,9 @@ def main():
 
     for regla, volumen in totales.items():
         print(f"P4 | {NOMBRES[regla]}: {volumen / M3_POR_MM3:.4f} Mm³")
+    amplitud = max(totales.values()) - min(totales.values())
+    print(f"Diferencia entre extremos: {amplitud / M3_POR_MM3:.4f} Mm³ | "
+          f"{100 * amplitud / totales['simpson_13']:.4f} % del total de Simpson 1/3")
     print(f"Exceso Simpson 1/3: {analisis['exceso_m3'] / M3_POR_MM3:.4f} Mm³ | "
           f"{analisis['porcentaje_colbun']:.4f} % de la capacidad de Colbún")
 

@@ -2,6 +2,7 @@ magnitud,valor,unidad
 regresiva,82.9100,mm
 progresiva,82.9100,mm
 respaldo,82.4000,mm
+ampliada,83.4100,mm
 error_estimado,0.5000,mm
 error_real,-0.5100,mm
 error_absoluto,0.5100,mm

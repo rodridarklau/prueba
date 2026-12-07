@@ -213,7 +213,7 @@ class VolumenYReproducibilidadTest(unittest.TestCase):
     def test_cinco_scripts_regeneran_csv_y_png(self):
         tablas_originales = sorted((datos.RESULTADOS / "tablas").glob("*.csv"))
         graficos_originales = sorted((datos.RESULTADOS / "graficos").glob("*.png"))
-        self.assertEqual(len(tablas_originales), 19)
+        self.assertEqual(len(tablas_originales), 21)
         self.assertEqual(len(graficos_originales), 5)
         modulos = (p1_newton, p2_vandermonde_lagrange, p3_derivacion, p4_integracion, p5_volumenes)
         with TemporaryDirectory(dir=datos.RAIZ) as temporal:

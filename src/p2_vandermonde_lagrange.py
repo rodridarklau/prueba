@@ -114,6 +114,8 @@ def main():
                    cubico["triangular"])
     escribir_tabla("p2_evaluacion.csv", ("t_dias", "vandermonde_m3_s", "lagrange_m3_s"),
                    [(tiempo_comparacion, potencia, lagrange)])
+    escribir_tabla("p2_coeficientes.csv", ("grado", "a3", "a2", "a1", "a0"),
+                   [(3, *cubico["coeficientes"]), (2, "", *cuadratico["coeficientes"])])
     escribir_tabla("p2_puntos_criticos.csv", ("grado", "t_dias", "segunda_derivada_m3_s_por_dia2", "en_intervalo"),
                    ((len(nodos) - 1, t, evaluar_polinomio(analisis["segunda"], t), nodos[0] <= t <= nodos[-1])
                     for nodos, analisis in ((NODOS_CUBICO, cubico), (NODOS_CUADRATICO, cuadratico))
@@ -122,6 +124,10 @@ def main():
     escribir_tabla("p2_maximos.csv", ("grado", "t_dias", "fecha_gmt_aprox", "caudal_m3_s"),
                    ((grado, t, fecha_gmt(origen, t).isoformat(), valor)
                     for grado, (t, valor) in ((3, cubico["maximo"]), (2, cuadratico["maximo"]))))
+    delta_dias = cubico["maximo"][0] - cuadratico["maximo"][0]
+    delta_caudal = cubico["maximo"][1] - cuadratico["maximo"][1]
+    escribir_tabla("p2_comparacion_maximos.csv", ("delta_dias", "delta_h", "delta_m3_s"),
+                   [(delta_dias, delta_dias * 24, delta_caudal)])
 
     figura, ejes = crear_grafico("Máximos estimados del caudal del Maule",
                                  "Tiempo desde el 22 de junio (días, GMT)", "Caudal (m³/s)")
@@ -142,6 +148,7 @@ def main():
     print(f"P2 | P3(2.5) = {potencia:.4f} m³/s por ambos métodos")
     for grado, (t, valor) in ((3, cubico["maximo"]), (2, cuadratico["maximo"])):
         print(f"Grado {grado} | t = {t:.4f} días | {valor:.4f} m³/s | {fecha_gmt(origen, t):%Y-%m-%d %H:%M:%S} GMT")
+    print(f"Diferencia cúbico menos cuadrático: {delta_dias * 24:.4f} h | {delta_caudal:.4f} m³/s")
 
 
 if __name__ == "__main__":

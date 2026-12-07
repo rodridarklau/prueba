@@ -85,6 +85,7 @@ def main():
         ("regresiva", estimacion, "mm"),
         ("progresiva", resultado["progresiva_mm"], "mm"),
         ("respaldo", recuperado, "mm"),
+        ("ampliada", estimacion + resultado["error_estimado_mm"], "mm"),
         ("error_estimado", resultado["error_estimado_mm"], "mm"),
         ("error_real", resultado["error_real_mm"], "mm"),
         ("error_absoluto", resultado["error_absoluto_mm"], "mm"),
