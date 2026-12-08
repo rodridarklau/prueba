@@ -5,7 +5,7 @@
 
 Análisis del sistema frontal de junio de 2023 en la Región del Maule, Chile. La lluvia acumulada permite reconstruir una lectura faltante y estimar intensidades y volúmenes. El caudal medio diario permite estimar el máximo de la crecida y comparar el volumen que pasó por el río con cuatro reglas de integración.
 
-[Informe con los 21 incisos](informe.md) · [Tablas](results/tablas/) · [Gráficos](results/graficos/) · [Auditoría de la rúbrica](auditoria.md) · [Auditoría técnica](auditoria_tecnica.md)
+[Informe con los 21 incisos](informe.md) · [Tablas](results/tablas/) · [Gráficos](results/graficos/) · [Verificaciones manuscritas](verificaciones/README.md)
 
 ## Datos y objetivos
 
@@ -19,8 +19,6 @@ Análisis del sistema frontal de junio de 2023 en la Región del Maule, Chile. L
 prototipo/
 ├── README.md
 ├── informe.md
-├── auditoria.md
-├── auditoria_tecnica.md
 ├── requirements.txt
 ├── requirements-dev.txt # Pruebas, cobertura y análisis estático
 ├── pyproject.toml       # Configuración de Ruff y Coverage.py
@@ -29,6 +27,7 @@ prototipo/
 ├── .gitattributes       # Finales LF en los CSV generados
 ├── data/                 # Tablas del PDF y lluvia adicional
 ├── src/
+│   ├── __init__.py
 │   ├── p1_newton.py
 │   ├── p2_vandermonde_lagrange.py
 │   ├── p3_derivacion.py
@@ -84,7 +83,7 @@ La suite coteja las tablas con el informe y con referencias independientes. Mide
 
 - **OpenAI Codex (GPT-6).** Apoyó el desarrollo, la documentación, la preparación de la publicación, la validación técnica y el cotejo del anexo manuscrito.
 - **ChatGPT.** Se consultó para aplicar fórmulas, resolver ejercicios, interpretar resultados y revisar cálculos manuales.
-- **Claude Code.** Apoyó la implementación inicial en Python, la revisión de fórmulas y resultados, la detección de errores, el cotejo del código con el informe y la auditoría de la rúbrica.
+- **Claude Code.** Apoyó la implementación inicial en Python, la revisión de fórmulas y resultados, la detección de errores, el cotejo del código con el informe y la revisión del cumplimiento de la rúbrica.
 
 La declaración del informe vincula cada consulta resumida con sus incisos, su aporte y su verificación. T9 exige prompts textuales y la versión resumida no satisface íntegramente ese requisito. [Prompts utilizados](informe.md#prompts-utilizados)
 
