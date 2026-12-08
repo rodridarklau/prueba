@@ -5,7 +5,7 @@
 
 Análisis del sistema frontal de junio de 2023 en la Región del Maule, Chile. La lluvia acumulada permite reconstruir una lectura faltante y estimar intensidades y volúmenes. El caudal medio diario permite estimar el máximo de la crecida y comparar el volumen que pasó por el río con cuatro reglas de integración.
 
-[Informe con los 21 incisos](informe.md) · [Tablas](results/tablas/) · [Gráficos](results/graficos/) · [Auditoría de la rúbrica](auditoria.md)
+[Informe con los 21 incisos](informe.md) · [Tablas](results/tablas/) · [Gráficos](results/graficos/) · [Auditoría de la rúbrica](auditoria.md) · [Auditoría técnica](auditoria_tecnica.md)
 
 ## Datos y objetivos
 
@@ -20,7 +20,11 @@ computacionnumerica_lab4_rodrigoretamal_kevinvillarroel/
 ├── README.md
 ├── informe.md
 ├── auditoria.md
+├── auditoria_tecnica.md
 ├── requirements.txt
+├── requirements-dev.txt # Pruebas, cobertura y análisis estático
+├── pyproject.toml       # Configuración de Ruff y Coverage.py
+├── .github/workflows/   # Validación en Windows y Linux
 ├── .gitignore
 ├── .gitattributes       # Finales LF en los CSV generados
 ├── data/                 # Tablas del PDF y lluvia adicional
@@ -30,7 +34,8 @@ computacionnumerica_lab4_rodrigoretamal_kevinvillarroel/
 │   ├── p3_derivacion.py
 │   ├── p4_integracion.py
 │   ├── p5_volumenes.py
-│   └── datos.py          # Lectura, unidades y salida
+│   ├── datos.py          # Lectura, unidades y salida
+│   └── validacion.py     # Validación numérica compartida
 ├── results/
 │   ├── tablas/           # CSV con unidades y cuatro decimales
 │   └── graficos/         # PNG de 300 DPI
@@ -41,7 +46,7 @@ computacionnumerica_lab4_rodrigoretamal_kevinvillarroel/
 
 Se comprobó con **Python 3.14.8 en Windows**, NumPy 2.5.5 y Matplotlib 3.11.2. Los algoritmos están implementados en Python. NumPy verifica la solución de Vandermonde y Matplotlib genera los gráficos.
 
-Desde la raíz del repositorio, estos comandos de PowerShell crean un entorno local, instalan las dependencias, ejecutan las cinco preguntas y corren las pruebas.
+Desde la raíz del repositorio, estos comandos de PowerShell crean un entorno local y ejecutan las cinco preguntas.
 
 ```powershell
 python --version
@@ -54,13 +59,28 @@ $env:MPLCONFIGDIR = Join-Path (Get-Location).Path '.mplconfig'
 .\.venv\Scripts\python.exe -X utf8 -m src.p3_derivacion
 .\.venv\Scripts\python.exe -X utf8 -m src.p4_integracion
 .\.venv\Scripts\python.exe -X utf8 -m src.p5_volumenes
-.\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v
 ```
 
 Si ya están instaladas las versiones indicadas, se puede usar `python` en lugar de `.\.venv\Scripts\python.exe`. Los módulos sobrescriben las tablas y los gráficos correspondientes en [results/](results/). Cada tabla usa punto decimal y tiene las unidades en su encabezado o en una columna dedicada. Los CSV generados usan finales de línea LF también al clonarse en Windows.
 
+## Validación de desarrollo
+
+El archivo de desarrollo añade Ruff, Coverage.py y Pillow para verificar los gráficos. Ejecuta estos comandos desde la raíz después de crear el entorno virtual.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pip check
+$env:MPLCONFIGDIR = Join-Path (Get-Location).Path '.mplconfig'
+.\.venv\Scripts\python.exe -m ruff check --no-cache src tests
+.\.venv\Scripts\python.exe -X utf8 -m coverage run -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m coverage report
+git diff --exit-code -- results/tablas
+```
+
+La suite coteja las tablas con el informe y con referencias independientes. Mide líneas y ramas del código en `src/` y valida formato, tamaño y resolución de los PNG regenerados. La matriz de GitHub Actions repite las comprobaciones en Windows y Linux. [Workflow de validación](.github/workflows/validacion.yml)
+
 ## Herramientas de IA
 
-- **OpenAI Codex (GPT-6).** Asistió en la transcripción, los algoritmos, el análisis matemático, las pruebas, la redacción y la preparación para publicar. Los prompts y el alcance de las verificaciones están en el [informe](informe.md#prompts-utilizados).
+- **OpenAI Codex (GPT-6).** Asistió en la transcripción, los algoritmos, el análisis matemático, las pruebas, la redacción, la preparación para publicar y el perfeccionamiento técnico. Los prompts y el alcance de las verificaciones están en el [informe](informe.md#prompts-utilizados).
 
 El enunciado establece una entrega individual. La autorización docente para presentar este trabajo en pareja y las verificaciones personales de cada integrante quedan pendientes de confirmar.

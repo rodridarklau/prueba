@@ -103,3 +103,8 @@ class InformeTest(unittest.TestCase):
         prompt = self.informe.split(f"\n{separador}text\n", 1)[1].rsplit(f"\n{separador}", 1)[0]
         self.assertEqual(hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
                          "5c715dded9fd91cac7f4ab6a89e90f3fce8ab43636f18069e26e018bd5e97617")
+
+    def test_prompt_fase_tres_textual(self):
+        prompt = self.informe.split("\n~~~~~text\n", 1)[1].rsplit("\n~~~~~", 1)[0]
+        self.assertEqual(hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
+                         "ff8d2859dcb28d19d6c7087765a34d0fdd285ba50e8392856a785a34ce93a4e4")

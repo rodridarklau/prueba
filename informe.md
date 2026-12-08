@@ -463,6 +463,7 @@ El exceso de caudal integrado por Simpson 1/3 equivale a **2388.1113 Mm³**. Baj
 |---|---|---|---|---|---|
 | 1 | P1.1–P1.4, P2.1–P2.4, P3.1–P3.4, P4.1–P4.5, P5.1–P5.4 y documentación, datos, pruebas e historial | OpenAI Codex, GPT-6 | [Texto íntegro del prompt 1](#prompt-1-texto-íntegro) | Transcripción, implementación, cálculos, gráficos, análisis de las limitaciones y redacción | Codex contrastó las tablas con el PDF, comparó Newton con Lagrange racional, verificó Vandermonde con NumPy, integró bases cardinales con fracciones exactas para comprobar los pesos y regeneró los resultados con pruebas automatizadas. La revisión manual del estudiante queda pendiente. |
 | 2 | Preparación de la publicación, documentación y verificación del repositorio | OpenAI Codex, GPT-6 | [Solicitud de publicación](#prompt-2-solicitud-de-publicación) | Actualización del nombre de destino y de la identificación, revisión de exclusiones y del historial, configuración del remoto y validación previa | Codex ejecutó los cinco módulos y las pruebas, cotejó las salidas con el informe y consultó las referencias de GitHub. La publicación quedó detenida al encontrar un correo directo en los metadatos de los commits que no figura en el perfil público. |
+| 3 | Validación científica y robustez de P1 a P5, datos, pruebas e integración continua | OpenAI Codex, GPT-6 | [Texto íntegro del prompt 3](#prompt-3-validación-científica) | Validación de entradas, pivoteo con control de residuo, raíces estables, extremos y cambios de signo, pruebas de convergencia y workflow de CI | Codex reprodujo los fallos, ejecutó la suite anterior y la ampliada, instaló las dependencias en un entorno limpio, midió la cobertura de líneas y ramas, ejecutó Ruff y comparó las salidas con el commit de referencia. Los hallazgos, el alcance y las limitaciones se detallan en la [auditoría técnica](auditoria_tecnica.md). |
 
 **Límite observado.** Una interpretación asistida que usara el término adicional de Newton como garantía de mejora sería engañosa con estos datos. La comprobación contra $82.4000$ mm muestra que añadirlo eleva el error absoluto de $0.5100$ a $1.0100$ mm. En este caso, el nodo adicional cambia el interpolante y empeora la estimación. La regularidad necesaria para convertir el término en un control del error requiere información adicional de la función.
 
@@ -1276,3 +1277,540 @@ No modifiques la visibilidad ni los permisos del repositorio.
 
 Comienza ahora.
 ~~~~
+
+
+### Prompt 3. Validación científica
+
+~~~~~text
+# FASE 3 — PERFECCIONAMIENTO TÉCNICO Y VALIDACIÓN CIENTÍFICA DEL LABORATORIO 4
+
+Actúa como un ingeniero de software científico sénior, especialista en análisis numérico, estabilidad numérica, aritmética de punto flotante, arquitectura de software, Python y pruebas automatizadas.
+
+El Laboratorio 4 ya está desarrollado y sus resultados principales fueron revisados. Ahora quiero llevar exclusivamente su componente técnico al máximo nivel de calidad posible.
+
+Repositorio:
+
+https://github.com/rodridarklau/computacionnumerica_lab4_rodrigoretamal_kevinvillarroel
+
+Este es un repositorio de prueba que posteriormente utilizaré como referencia para desarrollar la entrega oficial con mi compañero.
+
+## 1. Objetivo fundamental
+
+Quiero que todos los módulos alcancen un estándar técnico de 10/10 en:
+
+- Exactitud matemática.
+- Correctitud algorítmica.
+- Estabilidad numérica.
+- Robustez.
+- Validación de entradas.
+- Manejo de casos límite.
+- Legibilidad.
+- Mantenibilidad.
+- Reproducibilidad.
+- Cobertura de pruebas.
+- Coherencia dimensional.
+- Cumplimiento de la rúbrica técnica.
+
+No quiero sobreingeniería. El código debe continuar siendo apropiado para un estudiante universitario y permitir explicar claramente cómo se implementa cada método numérico.
+
+No agregues complejidad que no genere una mejora demostrable.
+
+Por ahora, no te concentres en resolver asuntos administrativos, sección académica, autorización docente o distribución de contribuciones entre integrantes.
+
+## 2. Auditoría inicial
+
+Antes de modificar el proyecto:
+
+1. Lee completamente el PDF original.
+2. Inspecciona todos los archivos Python.
+3. Revisa todas las pruebas existentes.
+4. Inspecciona los archivos CSV originales y generados.
+5. Comprueba el estado de Git y el remoto.
+6. Ejecuta las 19 pruebas actuales.
+7. Ejecuta los cinco módulos.
+8. Guarda una referencia de los resultados originales.
+9. Identifica problemas reales mediante inspección y pruebas.
+10. Clasifica los problemas según su impacto.
+
+No asumas que aprobar las pruebas existentes significa que todos los algoritmos son robustos.
+
+## 3. Perfeccionamiento de P1 — Interpolación de Newton
+
+Audita `src/p1_newton.py`.
+
+Comprueba y mejora:
+
+- Validación de nodos vacíos.
+- Validación de nodos repetidos.
+- Correspondencia entre cantidad de nodos y valores.
+- Rechazo de valores NaN e infinitos.
+- Manejo adecuado de datos faltantes.
+- Validación de dimensiones de la tabla y sus coeficientes.
+- Manejo de un único nodo.
+- Evaluación de polinomios constantes.
+- Correctitud con nodos no equiespaciados.
+- Correctitud con nodos ascendentes y descendentes.
+- Equivalencia entre Newton progresivo y regresivo.
+- Correctitud del término adicional de estimación del error.
+- Convención de signo del error.
+- Precisión interna y redondeo final.
+
+Conserva la evaluación anidada del polinomio cuando sea apropiada.
+
+Comprueba el algoritmo con polinomios conocidos de grados cero a cuatro.
+
+Contrasta los resultados mediante aritmética racional y Lagrange como referencias independientes.
+
+No utilices bibliotecas de interpolación para sustituir el método implementado.
+
+## 4. Perfeccionamiento de P2 — Vandermonde y Lagrange
+
+Este módulo tiene máxima prioridad, porque se identificaron limitaciones concretas de robustez.
+
+Audita `src/p2_vandermonde_lagrange.py`.
+
+### 4.1. Matriz de Vandermonde
+
+Comprueba:
+
+- Orden de coeficientes.
+- Dimensiones.
+- Nodos repetidos.
+- Nodos vacíos.
+- Correspondencia entre nodos y valores.
+- Entradas no finitas.
+
+### 4.2. Eliminación gaussiana
+
+Conserva la implementación manual mediante pivoteo parcial.
+
+Mejora:
+
+- Validación de matrices cuadradas.
+- Correspondencia entre dimensiones de A y B.
+- Manejo de matrices singulares.
+- Manejo de pivotes nulos.
+- Detección de problemas de condicionamiento numérico.
+- Validación del resultado mediante el residuo AX - B.
+- Protección de las estructuras originales frente a modificaciones involuntarias.
+
+Utiliza tolerancias justificadas según la escala del problema. No utilices un umbral absoluto arbitrario que pueda rechazar sistemas válidos únicamente por tener coeficientes pequeños.
+
+Comprueba el método mediante sistemas conocidos, sistemas singulares y sistemas que requieren intercambio de filas.
+
+NumPy podrá utilizarse únicamente como referencia independiente.
+
+### 4.3. Interpolación de Lagrange
+
+Comprueba:
+
+- Rechazo de nodos duplicados.
+- Validación de dimensiones.
+- Evaluación en los propios nodos.
+- Equivalencia con Vandermonde.
+- Correctitud con nodos desordenados.
+- Correctitud con polinomios de grado cero, uno, dos y tres.
+
+Conserva la implementación explícita de las bases fundamentales de Lagrange.
+
+### 4.4. Derivación de polinomios
+
+Audita la función `derivar()`.
+
+Define un comportamiento matemáticamente correcto para:
+
+- Polinomios constantes.
+- Polinomios lineales.
+- Polinomios cuadráticos.
+- Polinomios cúbicos.
+- Coeficientes iniciales iguales a cero.
+- Entradas vacías o inválidas.
+
+La derivada de un polinomio constante debe representar correctamente el polinomio cero.
+
+### 4.5. Resolución robusta de raíces reales
+
+Audita especialmente la función `raices_reales()`.
+
+Actualmente existen casos degenerados que pueden producir divisiones por cero.
+
+Implementa correctamente:
+
+- Ecuaciones constantes.
+- Ecuaciones lineales.
+- Ecuaciones cuadráticas.
+- Coeficientes principales iguales a cero.
+- Ecuaciones sin raíces reales.
+- Raíces reales distintas.
+- Raíces reales repetidas.
+- Polinomio idénticamente cero.
+- Coeficientes no finitos.
+
+Para el polinomio idénticamente cero, define y documenta explícitamente cómo representar que todos los valores son raíces, sin confundirlo con la ausencia de raíces.
+
+Evalúa una implementación numéricamente estable de la fórmula cuadrática que reduzca la cancelación catastrófica.
+
+Si utilizas tolerancias para tratar discriminantes cercanos a cero, justifícalas según la escala de los coeficientes y evita eliminar raíces reales válidas.
+
+No utilices NumPy.roots como implementación principal.
+
+Comprueba cada raíz mediante su sustitución en el polinomio y un criterio de residuo apropiado.
+
+### 4.6. Determinación de máximos
+
+Comprueba que la función de análisis:
+
+- Evalúe correctamente los puntos críticos.
+- Determine el intervalo mediante los extremos reales de los nodos.
+- Funcione con nodos desordenados.
+- Considere los extremos del intervalo.
+- Maneje polinomios constantes y monótonos.
+- Descarte puntos críticos fuera del intervalo.
+- Clasifique correctamente los puntos críticos.
+- Distinga máximos locales de máximos globales en el intervalo.
+
+Preserva las fechas GMT y los resultados originales del laboratorio.
+
+## 5. Perfeccionamiento de P3 — Diferenciación numérica
+
+Audita `src/p3_derivacion.py`.
+
+Mejora:
+
+- Validación de pasos positivos y finitos.
+- Manejo de registros faltantes.
+- Validación de los puntos necesarios para aplicar diferencias centrales.
+- Rechazo de valores no finitos.
+- Correctitud de las conversiones de unidades.
+- Manejo de superficies inválidas.
+
+Además, implementa explícitamente el cálculo automático de:
+
+- Mayor intensidad de lluvia.
+- Instante de máxima intensidad.
+- Mayor tasa de crecimiento del caudal.
+- Mayor tasa de descenso del caudal.
+- Intervalos donde la derivada cambia de signo.
+
+Estos resultados deben obtenerse mediante el código y no depender exclusivamente de interpretaciones escritas manualmente en el informe.
+
+Considera correctamente los casos donde alguna derivada sea exactamente cero al detectar cambios de signo.
+
+Comprueba la diferenciación con funciones constantes, lineales, cuadráticas y cúbicas.
+
+Utiliza una función suave conocida para comprobar experimentalmente el comportamiento de orden O(h²) en un rango de pasos donde no domine el error de redondeo.
+
+Diferencia esta validación teórica de los datos reales del laboratorio.
+
+## 6. Perfeccionamiento de P4 — Integración numérica
+
+Audita `src/p4_integracion.py`.
+
+Conserva las implementaciones explícitas de:
+
+- Trapecio.
+- Simpson 1/3.
+- Simpson 3/8.
+- Boole.
+
+Comprueba:
+
+- Factores multiplicativos.
+- Pesos.
+- Cantidad de nodos.
+- Ancho de cada bloque.
+- Compatibilidad entre número de subintervalos y regla.
+- Validación de reglas inexistentes.
+- Pasos positivos y finitos.
+- Entradas vacías.
+- Valores no finitos.
+- Correctitud de los resultados parciales.
+- Suma numéricamente estable.
+- Conversión de días a segundos.
+- Conversión de m³ a Mm³.
+- Ausencia de tramos omitidos o duplicados.
+
+Mantén `math.fsum` cuando resulte adecuado.
+
+Comprueba independientemente los grados de exactitud:
+
+- Trapecio: grado 1.
+- Simpson 1/3: grado 3.
+- Simpson 3/8: grado 3.
+- Boole: grado 5.
+
+Comprueba también los órdenes globales de convergencia esperados con funciones suficientemente suaves y mallas compatibles.
+
+No confundas el grado de exactitud con el orden de convergencia.
+
+Verifica los resultados mediante integración exacta de polinomios y aritmética racional.
+
+No utilices SciPy ni funciones de integración de NumPy para reemplazar los algoritmos.
+
+## 7. Perfeccionamiento de P5 — Volúmenes
+
+Audita `src/p5_volumenes.py`.
+
+Comprueba:
+
+- Reutilización correcta de la estimación de Newton.
+- Ausencia de resultados escritos directamente como constantes.
+- Validación de superficies.
+- Validación de capacidades.
+- Conversión de mm a m.
+- Conversión de km² a m².
+- Conversión de volumen a piscinas.
+- Conservación de la lluvia acumulada.
+- Coherencia entre valores estimados y recuperados.
+
+Distingue las validaciones que corresponden a los datos físicos de aquellas que pertenecen a las funciones matemáticas generales.
+
+Comprueba que P5 continúe utilizando el cálculo real de P1.
+
+## 8. Robustez de datos.py
+
+Audita el módulo compartido de entrada y salida.
+
+Incorpora validaciones proporcionadas al tamaño del proyecto para detectar:
+
+- Archivos inexistentes.
+- CSV vacíos.
+- Encabezados incorrectos.
+- Filas mal formadas.
+- Valores que no puedan convertirse a números.
+- Nodos temporales duplicados.
+- Registros faltantes inesperados.
+- Valores NaN o infinitos.
+- Fechas incompatibles con los valores temporales.
+- Intervalos incorrectos.
+
+El dato faltante de t = 48 debe continuar siendo válido y mantenerse separado del valor recuperado.
+
+Evita que la conversión de filas a diccionarios sobrescriba silenciosamente registros duplicados.
+
+Los mensajes de error deben ser claros, descriptivos y útiles para el estudiante.
+
+Comprueba que la generación de tablas y gráficos sea reproducible, que utilice rutas relativas robustas y que cierre correctamente los recursos.
+
+No modifiques arbitrariamente los datos originales.
+
+## 9. Calidad general de software
+
+Aplica criterios de calidad coherentes en todo el proyecto:
+
+- PEP 8.
+- Nombres descriptivos.
+- Docstrings en funciones matemáticas relevantes.
+- Tipado cuando aporte claridad.
+- Separación entre cálculos, entrada y salida.
+- Funciones sencillas y reutilizables.
+- Ausencia de código muerto.
+- Ausencia de imports innecesarios.
+- Ausencia de duplicación injustificada.
+- Mensajes de error comprensibles.
+- Constantes identificables.
+- Tolerancias numéricas justificadas.
+
+Los docstrings de los métodos numéricos deben explicar su propósito, parámetros, retorno, restricciones y fundamento matemático cuando corresponda.
+
+No conviertas este laboratorio en un framework genérico. Conserva una arquitectura pequeña, académica y fácil de defender.
+
+## 10. Ampliación de las pruebas automatizadas
+
+Conserva las pruebas válidas existentes.
+
+Agrega pruebas que cubran:
+
+- Casos normales.
+- Casos límite.
+- Entradas inválidas.
+- Excepciones esperadas.
+- Polinomios conocidos.
+- Sistemas singulares.
+- Raíces repetidas.
+- Ecuaciones degeneradas.
+- Cancelación numérica.
+- Nodos duplicados y desordenados.
+- Datos faltantes.
+- Valores no finitos.
+- Conversión de unidades.
+- Convergencia numérica.
+- Regeneración de los resultados.
+- Concordancia con el informe.
+
+Cuando sea posible, reproduce primero el problema mediante una prueba que falle y posteriormente corrige la implementación.
+
+No elimines ni debilites pruebas existentes para conseguir que el código apruebe.
+
+No diseñes pruebas que simplemente repitan el algoritmo de producción.
+
+Utiliza referencias independientes.
+
+Mide la cobertura de líneas y ramas de los módulos matemáticos. Prioriza alcanzar el 100 % de las ramas relevantes de los algoritmos, justificando cualquier excepción.
+
+No confundas el porcentaje de cobertura con una demostración de correctitud.
+
+Las herramientas de cobertura y análisis estático deben ser dependencias de desarrollo separadas de las dependencias necesarias para ejecutar el laboratorio.
+
+## 11. Análisis estático y calidad del código
+
+Utiliza herramientas apropiadas, como Ruff y Coverage.py, cuando sean compatibles con el entorno.
+
+Comprueba:
+
+- Errores estáticos.
+- Imports innecesarios.
+- Variables no utilizadas.
+- Problemas de estilo.
+- Errores de sintaxis.
+- Ramas relevantes sin probar.
+
+Corrige los problemas reales sin aplicar formateos masivos que dificulten comprender los cambios.
+
+Comprueba que las dependencias declaradas puedan instalarse realmente en un entorno virtual limpio.
+
+No declares como realizadas las verificaciones que no puedas ejecutar.
+
+## 12. Preservación de los resultados matemáticos
+
+Los siguientes resultados constituyen referencias de regresión del laboratorio:
+
+| Magnitud | Referencia |
+|---|---:|
+| P(48) estimado | 82.9100 mm |
+| Error real firmado | -0.5100 mm |
+| Término adicional de Newton | +0.5000 mm |
+| Peak cúbico | 5764.2986 m³/s |
+| Peak cuadrático | 5650.9958 m³/s |
+| Intensidad máxima h = 3 | 4.5000 mm/h |
+| Intensidad en t = 78, h = 1 | 3.6000 mm/h |
+| Trapecio | 2652.2549 Mm³ |
+| Simpson 1/3 | 2666.1292 Mm³ |
+| Simpson 3/8 | 2666.2148 Mm³ |
+| Boole | 2659.9633 Mm³ |
+| Exceso respecto de Colbún | 154.6704 % |
+| Volumen de lluvia | 36145600.0000 m³ |
+| Piscinas olímpicas | 14458.2400 |
+
+Los cambios técnicos no deberían modificar estos resultados, salvo que encuentres un error matemático real y puedas demostrarlo independientemente.
+
+No fuerces el código para producir estas cifras.
+
+Verifica también los resultados intermedios, tablas, coeficientes, raíces, fechas, errores y volúmenes por bloque.
+
+## 13. Integración continua
+
+Incorpora un workflow sencillo de GitHub Actions para verificar automáticamente el proyecto.
+
+Debe:
+
+- Configurar una versión de Python compatible.
+- Instalar las dependencias.
+- Ejecutar el análisis estático.
+- Ejecutar las pruebas.
+- Comprobar la cobertura.
+- Ejecutar los cinco módulos.
+- Verificar la concordancia de los CSV generados con los resultados publicados.
+
+Utiliza Windows y Linux cuando resulte viable.
+
+No exijas igualdad binaria de PNG generados en sistemas operativos diferentes, ya que las fuentes y versiones gráficas pueden introducir diferencias visuales menores.
+
+Comprueba las propiedades esenciales de los gráficos y la reproducibilidad numérica.
+
+No utilices secretos, credenciales o servicios externos innecesarios.
+
+## 14. Documentación técnica de las mejoras
+
+Crea un archivo `auditoria_tecnica.md`.
+
+Para cada problema detectado registra:
+
+- Archivo y función.
+- Descripción del problema.
+- Caso que permite reproducirlo.
+- Impacto.
+- Corrección aplicada.
+- Prueba incorporada.
+- Resultado de la verificación.
+
+Incluye una comparación entre el estado anterior y el posterior.
+
+Actualiza la documentación técnica que haya quedado obsoleta.
+
+Declara este prompt textualmente en el apartado de uso de IA, indicando las modificaciones realmente realizadas y sus verificaciones.
+
+No atribuyas al estudiante comprobaciones que solamente haya realizado Codex.
+
+## 15. Control de versiones
+
+Conserva el historial existente.
+
+Realiza commits únicamente después de completar y verificar mejoras reales.
+
+Utiliza mensajes descriptivos.
+
+No reescribas los commits anteriores, no falsifiques autores ni fechas y no generes commits artificiales.
+
+Este sigue siendo un repositorio de prueba.
+
+No modifiques su visibilidad ni sus permisos.
+
+Deja los cambios en una rama `refactor/technical-hardening` para facilitar su revisión antes de incorporarlos a main.
+
+No realices merge ni push sin mi autorización posterior.
+
+## 16. Criterios de aceptación final
+
+No consideres terminada esta fase hasta comprobar:
+
+- Los cinco módulos funcionan.
+- Las pruebas originales continúan aprobadas.
+- Las nuevas pruebas cubren los problemas detectados.
+- Los resultados numéricos permanecen correctos.
+- Los algoritmos siguen implementados manualmente.
+- Las entradas inválidas relevantes se detectan.
+- Las dependencias son reproducibles.
+- No existen errores de análisis estático pendientes sin justificar.
+- Las tablas y gráficos se regeneran correctamente.
+- El informe sigue siendo coherente con el código.
+- La estructura continúa cumpliendo la rúbrica.
+- El código sigue siendo comprensible para un estudiante.
+
+## 17. Informe final obligatorio
+
+Entrégame una evaluación técnica individual de:
+
+- p1_newton.py.
+- p2_vandermonde_lagrange.py.
+- p3_derivacion.py.
+- p4_integracion.py.
+- p5_volumenes.py.
+- datos.py.
+- Pruebas automatizadas.
+- Reproducibilidad.
+- Integración continua.
+- Calidad y mantenibilidad general.
+
+Califica cada componente del 1 al 10, justificando cada puntuación mediante evidencia concreta.
+
+Incluye:
+
+1. Problemas originales detectados.
+2. Correcciones realizadas.
+3. Pruebas anteriores y nuevas.
+4. Cantidad de pruebas aprobadas y fallidas.
+5. Cobertura de líneas y ramas.
+6. Resultados del análisis estático.
+7. Comparación de resultados matemáticos.
+8. Archivos modificados.
+9. Commits realizados.
+10. Estado de Git.
+11. Limitaciones técnicas restantes.
+
+No asignes automáticamente una calificación de 10/10 para satisfacer mi solicitud. Si algún componente todavía presenta problemas, identifícalos, corrígelos y vuelve a verificarlo.
+
+El objetivo es alcanzar la máxima calidad técnica demostrable, no aparentar perfección.
+
+Comienza ahora con la auditoría y ejecuta todas las mejoras justificadas.
+~~~~~
