@@ -3,6 +3,7 @@
 from math import fsum
 
 from .datos import M3_POR_MM3, SEGUNDOS_DIA, crear_grafico, escribir_tabla, guardar_grafico, leer_caudal
+from .validacion import positivo, real_finito, resultado_finito, valor_registro
 
 DIAS = 12
 CAPACIDAD_COLBUN_MM3 = 1_544
@@ -20,27 +21,44 @@ NOMBRES = {
 }
 
 
-def integrar_por_bloques(valores, paso, regla):
+def integrar_por_bloques(valores, paso, regla) -> list[tuple[int, int, float]]:
+    """Integra muestras finitas en una malla uniforme de paso positivo.
+
+    Devuelve (nodo inicial, nodo final, integral) de cada bloque. La regla
+    selecciona los pesos cerrados de Newton-Cotes. Debe haber al menos un
+    bloque completo y la integral tiene unidades de muestra multiplicadas
+    por la unidad del paso.
+    """
+    positivo(paso, "El paso de integración")
+    if regla not in REGLAS:
+        raise ValueError(f"Regla de integración desconocida: {regla}.")
     factor, pesos = REGLAS[regla]
     ancho = len(pesos) - 1
     intervalos = len(valores) - 1
-    if paso <= 0 or intervalos <= 0 or intervalos % ancho:
-        raise ValueError("La malla debe tener paso positivo y completar todos los bloques.")
+    if intervalos <= 0 or intervalos % ancho:
+        raise ValueError("La malla debe cubrir bloques completos de la regla.")
+    for valor in valores:
+        real_finito(valor, "Cada muestra de integración")
 
     bloques = []
     for inicio in range(0, intervalos, ancho):
         fin = inicio + ancho
         # Las fronteras pueden compartir un nodo, pero cada subintervalo se cubre una sola vez.
-        suma_ponderada = fsum(peso * valor for peso, valor in zip(pesos, valores[inicio:fin + 1]))
-        bloques.append((inicio, fin, paso * factor * suma_ponderada))
+        suma_ponderada = fsum(peso * valor for peso, valor in zip(pesos, valores[inicio:fin + 1], strict=True))
+        volumen = resultado_finito((factor * suma_ponderada) * paso, f"La integral del bloque [{inicio},{fin}]")
+        bloques.append((inicio, fin, volumen))
     return bloques
 
 
 def analizar(caudal):
-    valores = [caudal[t] for t in range(DIAS + 1)]
+    """Calcula los volúmenes del Maule y el exceso sobre el caudal del día −1."""
+    referencia = valor_registro(caudal, -1, "caudal basal")
+    valores = [valor_registro(caudal, t, "caudal") for t in range(DIAS + 1)]
+    if min(referencia, *valores) < 0:
+        raise ValueError("Los caudales del Maule deben ser no negativos.")
     bloques = {regla: integrar_por_bloques(valores, SEGUNDOS_DIA, regla) for regla in REGLAS}
     totales = {regla: fsum(volumen for _, _, volumen in filas) for regla, filas in bloques.items()}
-    basal = caudal[-1] * DIAS * SEGUNDOS_DIA
+    basal = resultado_finito(referencia * DIAS * SEGUNDOS_DIA, "El volumen basal")
     exceso = totales["simpson_13"] - basal
     return {
         "bloques": bloques,
@@ -75,7 +93,7 @@ def main():
     ejes.set_ylim(-0.5, len(posiciones) - 0.5)
     ejes.invert_yaxis()
     ejes.margins(x=0.24)
-    for posicion, volumen in zip(posiciones, volumenes):
+    for posicion, volumen in zip(posiciones, volumenes, strict=True):
         ejes.annotate(f"{volumen:.4f}", (volumen, posicion), xytext=(7, 0),
                       textcoords="offset points", va="center")
     guardar_grafico(figura, "p4_comparacion_volumenes.png")
@@ -83,8 +101,9 @@ def main():
     for regla, volumen in totales.items():
         print(f"P4 | {NOMBRES[regla]}: {volumen / M3_POR_MM3:.4f} Mm³")
     amplitud = max(totales.values()) - min(totales.values())
-    print(f"Diferencia entre extremos: {amplitud / M3_POR_MM3:.4f} Mm³ | "
-          f"{100 * amplitud / totales['simpson_13']:.4f} % del total de Simpson 1/3")
+    print(f"Diferencia entre extremos: {amplitud / M3_POR_MM3:.4f} Mm³")
+    if totales["simpson_13"]:
+        print(f"Diferencia respecto de Simpson 1/3: {100 * amplitud / totales['simpson_13']:.4f} %")
     print(f"Exceso Simpson 1/3: {analisis['exceso_m3'] / M3_POR_MM3:.4f} Mm³ | "
           f"{analisis['porcentaje_colbun']:.4f} % de la capacidad de Colbún")
 

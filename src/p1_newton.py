@@ -9,6 +9,7 @@ from .datos import (
     leer_lluvia,
     leer_lluvia_adicional,
 )
+from .validacion import muestras_validas, real_finito, resultado_finito, valor_registro
 
 NODOS = (39, 42, 45, 51, 54)
 TIEMPO_FALTANTE_H = 48
@@ -16,36 +17,61 @@ NODO_EXTRA = 57
 
 
 def diferencias_divididas(nodos, valores):
-    if not nodos or len(nodos) != len(valores) or len(set(nodos)) != len(nodos):
-        raise ValueError("Se requieren nodos distintos y un valor por nodo.")
+    """Construye la tabla triangular de Newton para nodos distintos y finitos.
+
+    Cada posición de valor corresponde al nodo de la misma posición. Las
+    columnas de orden k dividen la diferencia previa por x[i+k] - x[i].
+    Para un único nodo devuelve una fila con su valor, sin diferencias.
+    """
+    muestras_validas(nodos, valores)
     tabla = [[valor] for valor in valores]
     # La columna k usa los extremos x_i y x_(i+k), aunque el paso sea irregular.
     for orden in range(1, len(nodos)):
         for fila in range(len(nodos) - orden):
             numerador = tabla[fila + 1][orden - 1] - tabla[fila][orden - 1]
-            tabla[fila].append(numerador / (nodos[fila + orden] - nodos[fila]))
+            intervalo = resultado_finito(nodos[fila + orden] - nodos[fila], "La distancia entre nodos")
+            tabla[fila].append(resultado_finito(numerador / intervalo, "La diferencia dividida"))
     return tabla
 
 
 def evaluar_newton(nodos, coeficientes, tiempo):
+    """Evalúa por anidamiento usando un coeficiente finito por nodo distinto.
+
+    El orden de los nodos es el de la tabla que originó los coeficientes.
+    Los coeficientes de orden k provienen de la primera fila de la tabla.
+    """
+    muestras_validas(nodos, coeficientes, "coeficiente")
+    real_finito(tiempo, "El tiempo de evaluación")
     valor = coeficientes[-1]
     for indice in range(len(coeficientes) - 2, -1, -1):
         valor = coeficientes[indice] + (tiempo - nodos[indice]) * valor
-    return valor
+    return resultado_finito(valor, "La evaluación de Newton")
 
 
 def analizar(lluvia, recuperado):
+    """Calcula P(48), el cambio N5 − N4 y el error firmado respaldo − N4.
+
+    Requiere las muestras de la tabla del laboratorio. El error relativo se
+    representa con None si el valor de respaldo es cero.
+    """
+    real_finito(recuperado, "El valor recuperado")
     tiempo = TIEMPO_FALTANTE_H
     nodos_ampliados = (*NODOS, NODO_EXTRA)
     nodos_inversos = NODOS[::-1]
-    tabla = diferencias_divididas(NODOS, [lluvia[t] for t in NODOS])
-    inversa = diferencias_divididas(nodos_inversos, [lluvia[t] for t in nodos_inversos])
-    ampliada = diferencias_divididas(nodos_ampliados, [lluvia[t] for t in nodos_ampliados])
+    valores = [valor_registro(lluvia, t, "lluvia") for t in nodos_ampliados]
+    tabla = diferencias_divididas(NODOS, valores[:-1])
+    inversa = diferencias_divididas(nodos_inversos, valores[-2::-1])
+    ampliada = diferencias_divididas(nodos_ampliados, valores)
 
     estimacion = evaluar_newton(nodos_inversos, inversa[0], tiempo)
     progresiva = evaluar_newton(NODOS, tabla[0], tiempo)
-    error_estimado = ampliada[0][-1] * prod(tiempo - nodo for nodo in NODOS)
-    error_real = recuperado - estimacion
+    error_estimado = resultado_finito(
+        ampliada[0][-1] * prod(tiempo - nodo for nodo in NODOS), "La estimación del error"
+    )
+    error_real = resultado_finito(recuperado - estimacion, "El error firmado")
+    error_relativo = None
+    if recuperado != 0:
+        error_relativo = resultado_finito(abs(error_real) / abs(recuperado), "El error relativo")
     return {
         "tabla": tabla,
         "inversa": inversa,
@@ -55,7 +81,7 @@ def analizar(lluvia, recuperado):
         "error_estimado_mm": error_estimado,
         "error_real_mm": error_real,
         "error_absoluto_mm": abs(error_real),
-        "error_relativo": abs(error_real) / abs(recuperado),
+        "error_relativo": error_relativo,
     }
 
 
@@ -77,10 +103,11 @@ def main():
         ("p1_diferencias_ampliadas.csv", (*NODOS, NODO_EXTRA), resultado["ampliada"]),
     ):
         encabezados = ["t_h", "orden_0_mm"] + [f"orden_{k}_mm_h{k}" for k in range(1, len(nodos))]
-        escribir_tabla(nombre, encabezados,
-                       ((t, *fila, *([""] * (len(nodos) - len(fila)))) for t, fila in zip(nodos, tabla)))
+        filas = ((t, *fila, *([""] * (len(nodos) - len(fila)))) for t, fila in zip(nodos, tabla, strict=True))
+        escribir_tabla(nombre, encabezados, filas)
 
     estimacion = resultado["estimacion_mm"]
+    relativo = resultado["error_relativo"]
     escribir_tabla("p1_estimacion.csv", ("magnitud", "valor", "unidad"), (
         ("regresiva", estimacion, "mm"),
         ("progresiva", resultado["progresiva_mm"], "mm"),
@@ -89,11 +116,13 @@ def main():
         ("error_estimado", resultado["error_estimado_mm"], "mm"),
         ("error_real", resultado["error_real_mm"], "mm"),
         ("error_absoluto", resultado["error_absoluto_mm"], "mm"),
-        ("error_relativo", resultado["error_relativo"], "1"),
-        ("error_porcentual", 100 * resultado["error_relativo"], "%"),
+        ("error_relativo", relativo, "1"),
+        ("error_porcentual", None if relativo is None else 100 * relativo, "%"),
     ))
 
-    figura, ejes = crear_grafico("Reconstrucción de la lluvia acumulada en Talca", "Tiempo (h)", "Lluvia acumulada (mm)")
+    figura, ejes = crear_grafico(
+        "Reconstrucción de la lluvia acumulada en Talca", "Tiempo (h)", "Lluvia acumulada (mm)"
+    )
     tiempos = [NODOS[0] + (NODOS[-1] - NODOS[0]) * i / 240 for i in range(241)]
     ejes.plot(tiempos, [evaluar_newton(NODOS, coeficientes, t) for t in tiempos],
               color="tab:blue", label="Newton de grado 4")

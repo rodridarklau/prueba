@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import numpy as np
+from PIL import Image
 
 from src import datos, p1_newton, p2_vandermonde_lagrange, p3_derivacion, p4_integracion, p5_volumenes
 
@@ -46,7 +47,7 @@ def pesos_integrados(ancho):
             if otro != nodo:
                 # Multiplicación por (x - otro) / (nodo - otro), potencias ascendentes.
                 terminos = [coef / (nodo - otro) for coef in polinomio]
-                polinomio = [a - otro * b for a, b in zip([0, *terminos], [*terminos, 0])]
+                polinomio = [a - otro * b for a, b in zip([0, *terminos], [*terminos, 0], strict=True)]
         pesos.append(sum(coef * ancho**k / k for k, coef in enumerate(polinomio, start=1)))
     return pesos
 
@@ -131,7 +132,8 @@ class InterpolacionTest(unittest.TestCase):
             coeficientes = np.linalg.solve(np.vander(nodos), valores)
             np.testing.assert_allclose(analisis["coeficientes"], coeficientes, rtol=0, atol=p2.TOLERANCIA)
             np.testing.assert_allclose(np.polyval(analisis["coeficientes"], nodos), valores, rtol=0, atol=1e-9)
-            self.assertAlmostEqual(p2.evaluar_lagrange(nodos, valores, 2.5), np.polyval(coeficientes, 2.5), places=9)
+            lagrange = p2.evaluar_lagrange(nodos, valores, 2.5)
+            self.assertAlmostEqual(lagrange, np.polyval(coeficientes, 2.5), places=9)
             derivada = np.polyder(coeficientes)
             np.testing.assert_allclose(analisis["raices"], sorted(np.roots(derivada)), rtol=0, atol=1e-12)
             t, valor = analisis["maximo"]
@@ -183,7 +185,7 @@ class IntegracionTest(unittest.TestCase):
         segundos = 24 * 60 * 60
         self.assertEqual(datos.SEGUNDOS_DIA, segundos)
         self.assertEqual(datos.M3_POR_MM3, 10**6)
-        for regla, ancho in zip(("trapecio", "simpson_13", "simpson_38", "boole"), (1, 2, 3, 4)):
+        for regla, ancho in zip(("trapecio", "simpson_13", "simpson_38", "boole"), (1, 2, 3, 4), strict=True):
             pesos = pesos_integrados(ancho)
             factor, enteros = p4_integracion.REGLAS[regla]
             np.testing.assert_allclose([factor * p for p in enteros], list(map(float, pesos)), rtol=0, atol=1e-14)
@@ -192,7 +194,9 @@ class IntegracionTest(unittest.TestCase):
             volumenes = [v for _, _, v in resultado["bloques"][regla]]
             self.assertTrue(all(v > 0 for v in volumenes))
             np.testing.assert_allclose(volumenes, list(map(float, esperados)), rtol=0, atol=1e-6)
-            self.assertAlmostEqual(resultado["totales_m3"][regla] / 10**6, float(sum(esperados) / 10**6), places=10)
+            self.assertAlmostEqual(
+                resultado["totales_m3"][regla] / 10**6, float(sum(esperados) / 10**6), places=10
+            )
         self.assertAlmostEqual(resultado["basal_m3"], float(caudal[-1] * 12 * segundos))
         self.assertAlmostEqual(resultado["exceso_m3"], 2_388_111_264.0, delta=1e-6)
         self.assertAlmostEqual(resultado["porcentaje_colbun"], 100 * 2_388_111_264 / 1_544_000_000)
@@ -226,9 +230,16 @@ class VolumenYReproducibilidadTest(unittest.TestCase):
                 self.assertEqual(copia.read_text(encoding="utf-8"), original.read_text(encoding="utf-8"),
                                  original.name)
             for original in graficos_originales:
-                copia = (destino / "graficos" / original.name).read_bytes()
+                ruta = destino / "graficos" / original.name
+                copia = ruta.read_bytes()
                 self.assertTrue(copia.startswith(b"\x89PNG\r\n\x1a\n"), original.name)
                 self.assertEqual(copia[16:24], original.read_bytes()[16:24], original.name)
+                with Image.open(ruta) as imagen:
+                    self.assertEqual(imagen.format, "PNG")
+                    self.assertEqual(imagen.size, (2400, 1380))
+                    for dpi in imagen.info["dpi"]:
+                        self.assertAlmostEqual(dpi, 300, delta=0.01)
+                    imagen.verify()
 
 
 if __name__ == "__main__":

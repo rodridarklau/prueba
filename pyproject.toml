@@ -1,0 +1,15 @@
+[tool.ruff]
+line-length = 115
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+
+[tool.coverage.run]
+branch = true
+source = ["src"]
+
+[tool.coverage.report]
+exclude_also = ['if __name__ == "__main__":']
+fail_under = 95
+show_missing = true

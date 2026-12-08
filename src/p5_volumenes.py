@@ -1,31 +1,46 @@
 """P5. Volumen precipitado en Talca y acumulación por día."""
 
 from .datos import AREA_TALCA_KM2, escribir_tabla, leer_lluvia, leer_lluvia_adicional
-from .p1_newton import TIEMPO_FALTANTE_H, analizar as analizar_newton
+from .p1_newton import TIEMPO_FALTANTE_H
+from .p1_newton import analizar as analizar_newton
 from .p3_derivacion import volumen_sobre_area
+from .validacion import positivo, real_finito, resultado_finito, valor_registro
 
 CAPACIDAD_PISCINA_M3 = 2_500
 
 
-def analizar(lluvia, recuperado):
+def analizar(lluvia, recuperado, *, area_km2=AREA_TALCA_KM2, capacidad_piscina_m3=CAPACIDAD_PISCINA_M3):
+    """Calcula el volumen sobre Talca y los incrementos diarios de lluvia.
+
+    Usa la estimación de P1 en 48 h. La acumulación debe ser físicamente
+    coherente con ambas lecturas, y la capacidad y el área deben ser positivas.
+    """
+    positivo(capacidad_piscina_m3, "La capacidad de una piscina")
+    real_finito(recuperado, "La lluvia recuperada")
+    inicio, dia23, antes, despues, dia25, fin = (
+        valor_registro(lluvia, t, "lluvia acumulada") for t in (0, 24, 45, 51, 72, 96)
+    )
     estimado = analizar_newton(lluvia, recuperado)["estimacion_mm"]
-    acumulada = lluvia[96] - lluvia[0]
-    volumen = volumen_sobre_area(acumulada, AREA_TALCA_KM2)
-    estimaciones = (estimado - lluvia[24], lluvia[72] - estimado)
-    recuperaciones = (recuperado - lluvia[24], lluvia[72] - recuperado)
+    if not (0 <= inicio <= dia23 <= antes <= min(estimado, recuperado)
+            <= max(estimado, recuperado) <= despues <= dia25 <= fin):
+        raise ValueError("Las lecturas de lluvia acumulada, incluido t = 48 h, deben ser no decrecientes.")
+    acumulada = fin - inicio
+    volumen = volumen_sobre_area(acumulada, area_km2)
+    estimaciones = (estimado - dia23, dia25 - estimado)
+    recuperaciones = (recuperado - dia23, dia25 - recuperado)
     dias = [
         (fecha, inicio, fin, calculado, respaldo, respaldo - calculado)
         for (fecha, inicio, fin), calculado, respaldo in zip(
             (("2023-06-23", 24, 48), ("2023-06-24", 48, 72)),
-            estimaciones, recuperaciones
+            estimaciones, recuperaciones, strict=True
         )
     ]
     return {
         "acumulada_mm": acumulada,
         "volumen_m3": volumen,
-        "piscinas": volumen / CAPACIDAD_PISCINA_M3,
+        "piscinas": resultado_finito(volumen / capacidad_piscina_m3, "El equivalente en piscinas"),
         "dias": dias,
-        "acumulada_dias_23_24_mm": lluvia[72] - lluvia[24],
+        "acumulada_dias_23_24_mm": dia25 - dia23,
     }
 
 

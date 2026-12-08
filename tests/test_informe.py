@@ -94,7 +94,7 @@ class InformeTest(unittest.TestCase):
         lluvia = leer_tabla("p5_lluvia_diaria.csv")
         for fila, esperado in zip(filas[:-1], lluvia, strict=True):
             self.assertEqual(list(map(Decimal, fila[1:])), list(map(Decimal, esperado[3:])))
-        totales = [sum(map(Decimal, columna)) for columna in zip(*(fila[3:] for fila in lluvia))]
+        totales = [sum(map(Decimal, columna)) for columna in zip(*(fila[3:] for fila in lluvia), strict=True)]
         self.assertEqual(list(map(Decimal, filas[-1][1:])), totales)
 
     def test_prompt_textual_completo(self):
