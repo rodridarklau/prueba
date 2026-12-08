@@ -5,7 +5,7 @@
 **Sección:** 2<br>
 **Universidad:** Universidad Católica del Maule
 
-Análisis del sistema frontal de junio de 2023 en la Región del Maule, Chile. La lluvia acumulada permite reconstruir una lectura faltante y estimar intensidades y volúmenes. El caudal medio diario permite estimar el máximo de la crecida y comparar el volumen que pasó por el río con cuatro reglas de integración.
+Analizamos el sistema frontal de junio de 2023 en la Región del Maule, Chile. La lluvia acumulada permite reconstruir una lectura faltante y estimar intensidades y volúmenes. El caudal medio diario permite estimar el máximo de la crecida y comparar el volumen que pasó por el río con cuatro reglas de integración.
 
 [Informe con los 21 incisos](informe.md) · [Tablas](results/tablas/) · [Gráficos](results/graficos/) · [Verificaciones manuscritas](verificaciones/README.md)
 
@@ -87,7 +87,7 @@ La suite coteja las tablas con el informe y con referencias independientes. Mide
 - **ChatGPT.** Se consultó para aplicar fórmulas, resolver ejercicios, interpretar resultados y revisar cálculos manuales.
 - **Claude Code.** Apoyó la implementación inicial en Python, la revisión de fórmulas y resultados, la detección de errores, el cotejo del código con el informe y la revisión del cumplimiento de la rúbrica.
 
-La declaración del informe vincula cada consulta resumida con sus incisos, su aporte y su verificación. T9 exige prompts textuales y la versión resumida no satisface íntegramente ese requisito. [Prompts utilizados](informe.md#prompts-utilizados)
+La declaración del informe vincula cada consulta resumida con sus incisos, su aporte y su verificación. T9 exige prompts textuales y la versión resumida no satisface íntegramente ese requisito. [Prompts utilizados](informe.md#prompts-utilizados) · [Uso responsable de la inteligencia artificial](informe.md#uso-responsable-de-la-inteligencia-artificial)
 
 El enunciado establece una entrega individual. Queda pendiente confirmar la autorización docente para presentar este trabajo en pareja.
 

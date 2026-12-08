@@ -469,7 +469,7 @@ En P3 la diferencia central estima una intensidad en mm/h a partir de incremento
 
 ### P5.4. Comparación crítica
 
-Elegiría Simpson 1/3 como aproximación de trabajo con los nodos y la convención temporal de P4.<br>
+Elegiríamos Simpson 1/3 como aproximación de trabajo con los nodos y la convención temporal de P4.<br>
 Para un caudal suficientemente suave, el trapecio compuesto es de orden global $O(h^2)$, las dos reglas de Simpson de $O(h^4)$ y Boole de $O(h^6)$.<br>
 Durante la crecida, Simpson 1/3 ajusta por bloques de dos días. Simpson 3/8 y Boole abarcan tres y cuatro días, respectivamente.<br>
 Cada nodo es un promedio diario modelado, así que la incertidumbre intradiaria puede dominar la diferencia de **0.0856 Mm³** entre los dos Simpson.<br>
@@ -489,7 +489,9 @@ Los cálculos manuscritos de la estimación regresiva de Newton (**82.9100 mm**)
 
 El manuscrito registra los cuatro órdenes de convergencia y elige Simpson 1/3, en concordancia con el informe. El cotejo conserva las observaciones vigentes, entre ellas un numerador inconsistente en Vandermonde, el rótulo del volumen basal y los desarrollos que siguen parciales. [Tabla comparativa](verificaciones/README.md#comparación-de-resultados)
 
-Al contrastar los resultados obtenidos con apoyo de la IA con nuestros cálculos manuales, encontramos una alta concordancia numérica. Atribuimos algunas diferencias menores al redondeo de valores intermedios y, durante la revisión, también identificamos discrepancias de transcripción y de unidades. Nuestra confianza se basa en los resultados que pudimos comprobar matemáticamente.
+## Uso responsable de la inteligencia artificial
+
+Confiamos en los resultados obtenidos con apoyo de la inteligencia artificial porque mostraron una alta concordancia numérica con nuestros cálculos manuales. Atribuimos algunas diferencias menores al redondeo de valores intermedios y detectamos discrepancias de transcripción y de unidades. Dimos por válidos los resultados que pudimos comprobar matemáticamente.
 
 ## Fuentes de datos
 
@@ -500,7 +502,6 @@ Al contrastar los resultados obtenidos con apoyo de la IA con nuestros cálculos
 
 ## Prompts utilizados
 
-Los cuatro prompts de Codex se presentan en versiones resumidas. Los originales se conservan en el historial de `informe.md` (`0871ecf`). Los resúmenes de ChatGPT y Claude Code recogen las consultas reportadas para este trabajo.
 
 **Advertencia sobre T9.** La pauta exige los prompts textuales. Esta presentación resumida no cumple íntegramente ese requisito.
 
