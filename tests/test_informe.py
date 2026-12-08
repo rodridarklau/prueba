@@ -108,7 +108,30 @@ class InformeTest(unittest.TestCase):
             self.assertTrue(20 <= len(prompt.split()) <= 50, prompt)
 
     def test_declaracion_de_resumen_y_t9(self):
-        seccion = self.informe.split("\n## Prompts utilizados\n", 1)[1]
-        self.assertIn("versiones resumidas", seccion)
-        self.assertIn("La pauta exige los prompts textuales.", seccion)
-        self.assertIn("no cumple íntegramente ese requisito", seccion)
+        _, titulo, contenido = self.informe.partition("\n## Prompts utilizados\n")
+        self.assertTrue(titulo, "Falta el apartado Prompts utilizados")
+        seccion = contenido.split("\n## ", 1)[0]
+
+        lineas_tabla = [linea for linea in seccion.splitlines() if linea.startswith("|")]
+        self.assertGreaterEqual(len(lineas_tabla), 3, "Falta la tabla de prompts")
+        columnas = [celda.strip() for celda in lineas_tabla[0].split("|")[1:-1]]
+        self.assertEqual(len(columnas), 6)
+        self.assertEqual(columnas[:3], ["N°", "Pregunta e inciso", "Herramienta y modelo"])
+        self.assertIn(columnas[3], ("Prompt", "Prompt resumido"))
+        self.assertEqual(columnas[4:], ["Qué se utilizó de la respuesta", "Cómo se verificó"])
+        self.assertRegex(lineas_tabla[1], r"^\|(?:\s*:?-+:?\s*\|){6}$")
+
+        filas = filas_markdown(seccion)
+        self.assertTrue(filas, "La tabla de prompts debe incluir consultas")
+        for fila in filas:
+            self.assertEqual(len(fila), 6)
+            self.assertTrue(all(fila[:5]), f"Faltan datos del prompt {fila[0]}")
+            self.assertRegex(fila[5], r"\w", f"Falta describir la verificación del prompt {fila[0]}")
+
+        herramientas = {fila[2].split(" (", 1)[0] for fila in filas}
+        for herramienta in ("Codex", "ChatGPT", "Claude Code"):
+            self.assertIn(herramienta, herramientas)
+
+        _, titulo, contenido = self.informe.partition("\n## Uso responsable de la inteligencia artificial\n")
+        self.assertTrue(titulo, "Falta el apartado Uso responsable de la inteligencia artificial")
+        self.assertTrue(contenido.split("\n## ", 1)[0].strip(), "Falta la reflexión sobre el uso de IA")
