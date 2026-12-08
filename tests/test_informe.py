@@ -1,7 +1,6 @@
 """Cotejo de la presentación publicada con las salidas de los cinco scripts."""
 
 import csv
-import hashlib
 import re
 import unittest
 from decimal import Decimal
@@ -97,14 +96,19 @@ class InformeTest(unittest.TestCase):
         totales = [sum(map(Decimal, columna)) for columna in zip(*(fila[3:] for fila in lluvia), strict=True)]
         self.assertEqual(list(map(Decimal, filas[-1][1:])), totales)
 
-    def test_prompt_textual_completo(self):
-        # Huella del adjunto UTF-8 al normalizar finales de línea a LF.
-        separador = chr(96) * 4
-        prompt = self.informe.split(f"\n{separador}text\n", 1)[1].rsplit(f"\n{separador}", 1)[0]
-        self.assertEqual(hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
-                         "5c715dded9fd91cac7f4ab6a89e90f3fce8ab43636f18069e26e018bd5e97617")
+    def test_tabla_de_prompts_resumidos(self):
+        seccion = self.informe.split("\n## Prompts utilizados\n", 1)[1]
+        filas = filas_markdown(seccion)
+        for numero, fila in enumerate(filas, start=1):
+            self.assertEqual(len(fila), 6)
+            self.assertEqual(fila[0], str(numero))
+        prompts_codex = [fila[3] for fila in filas if fila[2].startswith("Codex")]
+        self.assertEqual(len(prompts_codex), 4)
+        for prompt in prompts_codex:
+            self.assertTrue(20 <= len(prompt.split()) <= 50, prompt)
 
-    def test_prompt_fase_tres_textual(self):
-        prompt = self.informe.split("\n~~~~~text\n", 1)[1].rsplit("\n~~~~~", 1)[0]
-        self.assertEqual(hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
-                         "ff8d2859dcb28d19d6c7087765a34d0fdd285ba50e8392856a785a34ce93a4e4")
+    def test_declaracion_de_resumen_y_t9(self):
+        seccion = self.informe.split("\n## Prompts utilizados\n", 1)[1]
+        self.assertIn("versiones resumidas", seccion)
+        self.assertIn("La pauta exige los prompts textuales.", seccion)
+        self.assertIn("no cumple íntegramente ese requisito", seccion)

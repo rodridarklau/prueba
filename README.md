@@ -16,7 +16,7 @@ Análisis del sistema frontal de junio de 2023 en la Región del Maule, Chile. L
 ## Estructura
 
 ```text
-computacionnumerica_lab4_rodrigoretamal_kevinvillarroel/
+prototipo/
 ├── README.md
 ├── informe.md
 ├── auditoria.md
@@ -82,10 +82,14 @@ La suite coteja las tablas con el informe y con referencias independientes. Mide
 
 ## Herramientas de IA
 
-- **OpenAI Codex (GPT-6).** Asistió en la transcripción, los algoritmos, el análisis matemático, las pruebas, la redacción, la preparación para publicar, el perfeccionamiento técnico y el cotejo del anexo manuscrito. Los prompts y el alcance de la asistencia se registran en el [informe](informe.md#prompts-utilizados).
+- **OpenAI Codex (GPT-6).** Apoyó el desarrollo, la documentación, la preparación de la publicación, la validación técnica y el cotejo del anexo manuscrito.
+- **ChatGPT.** Se consultó para aplicar fórmulas, resolver ejercicios, interpretar resultados y revisar cálculos manuales.
+- **Claude Code.** Apoyó la implementación inicial en Python, la revisión de fórmulas y resultados, la detección de errores, el cotejo del código con el informe y la auditoría de la rúbrica.
+
+La declaración del informe vincula cada consulta resumida con sus incisos, su aporte y su verificación. T9 exige prompts textuales y la versión resumida no satisface íntegramente ese requisito. [Prompts utilizados](informe.md#prompts-utilizados)
 
 El enunciado establece una entrega individual. Queda pendiente confirmar la autorización docente para presentar este trabajo en pareja.
 
 ## Respaldo matemático manuscrito
 
-El anexo documenta cálculos representativos efectuados en una tablet con apoyo de una calculadora para el criterio H2. El cotejo indica las magnitudes que coinciden con Python, los pasos inconsistentes y el alcance de cada inciso. La atribución de cálculos a cada integrante queda pendiente de confirmación. [PDF manuscrito](verificaciones/verificaciones_manuales_rodrigo_kevin.pdf) · [Metodología y tabla comparativa](verificaciones/README.md)
+Los resultados de Python se compararon con cálculos manuales representativos, realizados en una tablet con apoyo de una calculadora. El anexo documenta las coincidencias, las discrepancias y el alcance de cada comprobación para H2. La atribución de cálculos a cada integrante queda pendiente de confirmación. [PDF manuscrito](verificaciones/verificaciones_manuales_rodrigo_kevin.pdf) · [Metodología y tabla comparativa](verificaciones/README.md#comparación-de-resultados)
