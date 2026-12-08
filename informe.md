@@ -3,10 +3,11 @@
 **Sistema frontal de junio de 2023 en la Región del Maule, Chile**<br>
 **Integrantes:** Rodrigo Retamal y Kevin Villarroel<br>
 **Asignatura:** Computación Numérica<br>
+**Sección:** 2<br>
 **Universidad:** Universidad Católica del Maule<br>
 **Carrera informada por Rodrigo Retamal:** Ingeniería Civil Informática
 
-La identificación conjunta indica los integrantes declarados para la entrega. Codex asistió en la transcripción, la implementación, la redacción y las verificaciones computacionales que se detallan en la declaración de IA. El informe incorpora las comprobaciones manuscritas aportadas por quien confirmó haberlas realizado. Quedan pendientes la confirmación de los aportes individuales y el permiso docente para una entrega en pareja.
+Codex asistió en la transcripción, la implementación, la redacción y las verificaciones computacionales que se detallan en la declaración de IA. Queda pendiente la autorización docente para presentar este trabajo en pareja.
 
 ## Introducción
 
@@ -452,7 +453,7 @@ El exceso de caudal integrado por Simpson 1/3 equivale a **2388.1113 Mm³**. Baj
 
 ## Verificaciones matemáticas personales
 
-La persona que aportó el anexo confirmó haber realizado los cálculos manuscritos en una tablet con apoyo de una calculadora. Las notas identifican a los dos integrantes y declaran el uso de los datos del enunciado. La distribución de los cálculos entre integrantes queda pendiente de confirmación. [PDF de las verificaciones manuscritas](verificaciones/verificaciones_manuales_rodrigo_kevin.pdf)
+Desarrollamos juntos los métodos numéricos, implementamos y revisamos el código Python, realizamos cálculos manuales y comprobamos los resultados. El anexo reúne cálculos representativos hechos con los datos del enunciado en una tablet con apoyo de una calculadora. [PDF de las verificaciones manuscritas](verificaciones/verificaciones_manuales_rodrigo_kevin.pdf)
 
 Los cálculos manuscritos de la estimación regresiva de Newton (**82.9100 mm**), las intensidades a las 78 h (**4.5000 y 3.6000 mm/h**) y el volumen de lluvia (**36145600.0000 m³**) coinciden con Python a la precisión mostrada. También coinciden la variación de caudal del día 1, el primer tramo o bloque de cada regla de Newton-Cotes y el exceso de **2388.1113 Mm³**, equivalente al **154.6704 %** de la capacidad de Colbún.
 

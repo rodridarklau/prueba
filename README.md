@@ -1,7 +1,9 @@
 # Laboratorio 4 de Computación Numérica
 
 **Integrantes:** Rodrigo Retamal y Kevin Villarroel<br>
-**Asignatura:** Computación Numérica · Universidad Católica del Maule
+**Asignatura:** Computación Numérica<br>
+**Sección:** 2<br>
+**Universidad:** Universidad Católica del Maule
 
 Análisis del sistema frontal de junio de 2023 en la Región del Maule, Chile. La lluvia acumulada permite reconstruir una lectura faltante y estimar intensidades y volúmenes. El caudal medio diario permite estimar el máximo de la crecida y comparar el volumen que pasó por el río con cuatro reglas de integración.
 
@@ -91,4 +93,4 @@ El enunciado establece una entrega individual. Queda pendiente confirmar la auto
 
 ## Respaldo matemático manuscrito
 
-Los resultados de Python se compararon con cálculos manuales representativos, realizados en una tablet con apoyo de una calculadora. El anexo documenta las coincidencias, las discrepancias y el alcance de cada comprobación para H2. La atribución de cálculos a cada integrante queda pendiente de confirmación. [PDF manuscrito](verificaciones/verificaciones_manuales_rodrigo_kevin.pdf) · [Metodología y tabla comparativa](verificaciones/README.md#comparación-de-resultados)
+Comparamos los resultados de Python con cálculos manuales representativos, realizados en una tablet con apoyo de una calculadora. El anexo documenta las coincidencias, las discrepancias y el alcance de cada comprobación para H2. [PDF manuscrito](verificaciones/verificaciones_manuales_rodrigo_kevin.pdf) · [Metodología y tabla comparativa](verificaciones/README.md#comparación-de-resultados)

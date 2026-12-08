@@ -1,6 +1,6 @@
 # Verificaciones matemáticas personales
 
-El anexo respalda el criterio H2 del Laboratorio 4. Documenta el contraste de resultados de Python mediante cálculos manuscritos. La persona que entregó el PDF confirmó haber realizado las comprobaciones en una tablet con apoyo de una calculadora. La página 2 identifica a Rodrigo Retamal y Kevin Villarroel como integrantes. Queda pendiente confirmar qué cálculos realizó cada uno.
+Desarrollamos juntos los métodos numéricos, implementamos y revisamos el código Python, realizamos cálculos manuales y comprobamos los resultados. El anexo identifica a Rodrigo Retamal y Kevin Villarroel y documenta el contraste con Python mediante cálculos hechos en una tablet con apoyo de una calculadora. Estas comprobaciones respaldan el criterio H2 del Laboratorio 4.
 
 Las notas indican que se usaron los datos del enunciado. Codex inspeccionó visualmente las cinco páginas y cotejó las expresiones y cifras legibles con el [informe](../informe.md), las [implementaciones de Python](../src/) y los [CSV generados](../results/tablas/). La página 1 es una portada amarilla sin cálculos. Las páginas 2 a 5 contienen las comprobaciones de P1, P2, P3–P4 y P5, respectivamente. La solicitud 4 registra el alcance de la asistencia. [Prompts utilizados](../informe.md#prompts-utilizados) · [PDF manuscrito](verificaciones_manuales_rodrigo_kevin.pdf), copia byte a byte del original.
 
