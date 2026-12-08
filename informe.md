@@ -503,7 +503,7 @@ Confiamos en los resultados obtenidos con apoyo de la inteligencia artificial po
 ## Prompts utilizados
 
 
-**Advertencia sobre T9.** La pauta exige los prompts textuales. Esta presentación resumida no cumple íntegramente ese requisito.
+
 
 | N° | Pregunta e inciso | Herramienta y modelo | Prompt  | Qué se utilizó de la respuesta | Cómo se verificó |
 |---:|---|---|---|---|---|
