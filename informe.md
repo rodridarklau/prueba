@@ -6,7 +6,7 @@
 **Universidad:** Universidad Católica del Maule<br>
 **Carrera informada por Rodrigo Retamal:** Ingeniería Civil Informática
 
-La identificación conjunta indica los integrantes declarados para la entrega. La transcripción, la implementación, la redacción y las verificaciones que se detallan en la declaración de IA se realizaron con asistencia de Codex. La revisión personal y los aportes individuales deberán documentarse a partir de lo que cada integrante haya hecho. El permiso docente para una entrega en pareja está pendiente de confirmar.
+La identificación conjunta indica los integrantes declarados para la entrega. Codex asistió en la transcripción, la implementación, la redacción y las verificaciones computacionales que se detallan en la declaración de IA. El informe incorpora las comprobaciones manuscritas aportadas por quien confirmó haberlas realizado. Quedan pendientes la confirmación de los aportes individuales y el permiso docente para una entrega en pareja.
 
 ## Introducción
 
@@ -450,6 +450,12 @@ El interpolante de lluvia reprodujo sus nodos y estimó $P(48)=82.9100$ mm, con 
 
 El exceso de caudal integrado por Simpson 1/3 equivale a **2388.1113 Mm³**. Bajo la hipótesis de lluvia uniforme, Talca recibió **36145600.0000 m³** en cuatro días. El primero corresponde a flujo en una sección del río y el segundo a precipitación sobre la superficie de una comuna. Sus dominios espaciales y temporales son distintos.
 
+## Verificaciones matemáticas personales
+
+La persona que aportó el anexo confirmó haber realizado los cálculos manuscritos en una tablet con apoyo de una calculadora. Las notas identifican a los dos integrantes y declaran el uso de los datos del enunciado. La distribución de los cálculos entre integrantes queda pendiente de confirmación. [PDF de las verificaciones manuscritas](verificaciones/verificaciones_manuales_rodrigo_kevin.pdf)
+
+Entre los cálculos que coinciden con Python figuran la estimación regresiva de Newton de **82.9100 mm**, las intensidades de **4.5000 y 3.6000 mm/h** a las 78 h y el volumen de lluvia de **36145600.0000 m³**. Las anotaciones de Newton-Cotes desarrollan el primer tramo o bloque de cada regla. En el exceso basal, la cifra final coincide y la resta escrita omite un dígito en el total de Simpson 1/3. El cotejo de Codex registra ese paso, las diferencias de unidades y el alcance de cada comprobación. [Tabla comparativa](verificaciones/README.md#comparación-de-resultados)
+
 ## Fuentes de datos
 
 - **Fuente de cálculo.** *Evaluación Cálculo Numérico — Sistema frontal de junio 2023 en el Maule*, archivo `Laboratorio 4 (alumnos)-1.pdf` facilitado para este trabajo. Tablas 1 y 2, pp. 5–6. Enunciados, pp. 6–8. Rúbrica, pp. 2–5.
@@ -461,20 +467,14 @@ El exceso de caudal integrado por Simpson 1/3 equivale a **2388.1113 Mm³**. Baj
 
 | N° | Pregunta e inciso | Herramienta y modelo | Prompt textual | Qué se utilizó de la respuesta | Cómo se verificó |
 |---|---|---|---|---|---|
-| 1 | P1.1–P1.4, P2.1–P2.4, P3.1–P3.4, P4.1–P4.5, P5.1–P5.4 y documentación, datos, pruebas e historial | OpenAI Codex, GPT-6 | [Texto íntegro del prompt 1](#prompt-1-texto-íntegro) | Transcripción, implementación, cálculos, gráficos, análisis de las limitaciones y redacción | Codex contrastó las tablas con el PDF, comparó Newton con Lagrange racional, verificó Vandermonde con NumPy, integró bases cardinales con fracciones exactas para comprobar los pesos y regeneró los resultados con pruebas automatizadas. La revisión manual del estudiante queda pendiente. |
+| 1 | P1.1–P1.4, P2.1–P2.4, P3.1–P3.4, P4.1–P4.5, P5.1–P5.4 y documentación, datos, pruebas e historial | OpenAI Codex, GPT-6 | [Texto íntegro del prompt 1](#prompt-1-texto-íntegro) | Transcripción, implementación, cálculos, gráficos, análisis de las limitaciones y redacción | Codex contrastó las tablas con el PDF, comparó Newton con Lagrange racional, verificó Vandermonde con NumPy, integró bases cardinales con fracciones exactas para comprobar los pesos y regeneró los resultados con pruebas automatizadas. |
 | 2 | Preparación de la publicación, documentación y verificación del repositorio | OpenAI Codex, GPT-6 | [Solicitud de publicación](#prompt-2-solicitud-de-publicación) | Actualización del nombre de destino y de la identificación, revisión de exclusiones y del historial, configuración del remoto y validación previa | Codex ejecutó los cinco módulos y las pruebas, cotejó las salidas con el informe y consultó las referencias de GitHub. La publicación quedó detenida al encontrar un correo directo en los metadatos de los commits que no figura en el perfil público. |
 | 3 | Validación científica y robustez de P1 a P5, datos, pruebas e integración continua | OpenAI Codex, GPT-6 | [Texto íntegro del prompt 3](#prompt-3-validación-científica) | Validación de entradas, pivoteo con control de residuo, raíces estables, extremos y cambios de signo, pruebas de convergencia y workflow de CI | Codex reprodujo los fallos, ejecutó la suite anterior y la ampliada, instaló las dependencias en un entorno limpio, midió la cobertura de líneas y ramas, ejecutó Ruff y comparó las salidas con el commit de referencia. Los hallazgos, el alcance y las limitaciones se detallan en la [auditoría técnica](auditoria_tecnica.md). |
+| 4 | Incorporación del anexo manuscrito y reevaluación de H2 | OpenAI Codex, GPT-6 | [Solicitud de incorporación](#prompt-4-incorporación-de-las-verificaciones-manuales) | Inspección de las cinco páginas, cotejo de cifras, desarrollos y unidades, documentación y preparación del commit | Codex comparó el manuscrito con el informe y los CSV, cotejó la huella SHA-256 de la copia, ejecutó las 52 pruebas y revisó los enlaces internos. La autoría de los cálculos se registra según la declaración de quien aportó el PDF. |
 
 **Límite observado.** Una interpretación asistida que usara el término adicional de Newton como garantía de mejora sería engañosa con estos datos. La comprobación contra $82.4000$ mm muestra que añadirlo eleva el error absoluto de $0.5100$ a $1.0100$ mm. En este caso, el nodo adicional cambia el interpolante y empeora la estimación. La regularidad necesaria para convertir el término en un control del error requiere información adicional de la función.
 
-**Comprobaciones personales propuestas.** Las verificaciones documentadas arriba las ejecutó Codex. Cada integrante puede registrar una revisión propia antes de entregar:
-
-1. Rehacer $f[39,42,45]$, evaluar la forma regresiva en $48$ h y comparar los signos de ambos errores.
-2. Reproducir un paso de eliminación gaussiana, evaluar Lagrange en $2.5$ días y convertir la raíz interior del cúbico a hora GMT.
-3. Comparar las ventanas de 6 h y 2 h en $t=78$ y verificar los signos de $Q'(2)$ y $Q'(3)$.
-4. Calcular el bloque $[0,2]$ de Simpson 1/3, justificar los segundos por día y comparar el exceso con **1544.0000 Mm³**.
-5. Verificar la conversión de mm y km² en P5.1 y sumar los dos días de lluvia en P5.2 por ambos procedimientos.
-
+El [apartado de verificaciones matemáticas personales](#verificaciones-matemáticas-personales) describe los cálculos aportados. Los cotejos computacionales y la revisión documental se atribuyen a Codex.
 
 ### Prompt 1. Texto íntegro
 
@@ -1814,3 +1814,61 @@ El objetivo es alcanzar la máxima calidad técnica demostrable, no aparentar pe
 
 Comienza ahora con la auditoría y ejecuta todas las mejoras justificadas.
 ~~~~~
+
+### Prompt 4. Incorporación de las verificaciones manuales
+
+~~~text
+Quiero incorporar mis verificaciones matemáticas manuales al Laboratorio 4 para respaldar el criterio H2 de la rúbrica, correspondiente al uso ético y responsable de la inteligencia artificial.
+
+He realizado cálculos representativos en mi tablet  y utilizando una calculadora para comprobar los resultados obtenidos mediante Python.
+
+Localiza el archivo `verificaciones_manuales.pdf` dentro del directorio de trabajo.
+
+Realiza las siguientes acciones:
+
+1. Inspecciona visualmente todas las páginas del PDF.
+2. Identifica los incisos que efectivamente fueron comprobados.
+3. Compara los cálculos manuscritos con los resultados del informe y del código Python.
+4. Identifica cualquier discrepancia, omisión o problema de unidades.
+5. Conserva el PDF original sin modificar los cálculos manuscritos.
+6. Crea una carpeta `verificaciones/` dentro del repositorio.
+7. Incorpora el archivo bajo el nombre `verificaciones_manuales_rodrigo_kevin.pdf`.
+8. Crea un archivo `verificaciones/README.md` que explique el propósito de estas comprobaciones, su autoría confirmada, metodología, alcance y limitaciones.
+9. Genera una tabla comparativa que contenga:
+
+- Pregunta e inciso.
+- Magnitud comprobada.
+- Resultado obtenido mediante Python.
+- Resultado observado en el PDF manuscrito.
+- Diferencia absoluta, cuando corresponda.
+- Estado de la comprobación.
+- Observaciones.
+
+No inventes cálculos manuscritos que no aparezcan en el documento. No marques como comprobados los incisos incompletos.
+
+Actualiza `informe.md` incorporando un apartado de verificaciones matemáticas personales y un enlace relativo al PDF.
+
+Actualiza el apartado de prompts utilizados, incorporando las solicitudes reales relacionadas
+
+Actualiza el README principal para incluir una sección dedicada al respaldo matemático manuscrito.
+
+Actualiza `auditoria.md` considerando la nueva evidencia disponible. Evalúa nuevamente el criterio H2, sin garantizar una puntuación máxima si todavía existen requisitos pendientes.
+
+Conserva las implementaciones matemáticas actuales. No modifiques los algoritmos, datos originales, resultados ni pruebas salvo que detectes un error concreto y me informes de él.
+
+Ejecuta nuevamente las 52 pruebas automatizadas reportadas en la última auditoría y verifica que los enlaces internos sean correctos.
+
+Comprueba que el PDF no contenga información personal innecesaria antes de publicarlo.
+
+Realiza un commit descriptivo:
+
+docs: add handwritten numerical verification evidence
+
+Publica los cambios en la rama correspondiente del repositorio de prueba:
+
+[https://github.com/rodridarklau/computacionnumerica_lab4_rodrigoretamal_kevinvillarroel](https://github.com/rodridarklau/computacionnumerica_lab4_rodrigoretamal_kevinvillarroel)
+
+No reescribas el historial, no modifiques la autoría de los commits y no cambies los permisos ni la visibilidad del repositorio.
+
+Al finalizar, entrégame la tabla de comparación de resultados, el estado actualizado de la rúbrica, las pruebas ejecutadas y el enlace directo al PDF publicado.
+~~~

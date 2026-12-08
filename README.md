@@ -39,6 +39,7 @@ computacionnumerica_lab4_rodrigoretamal_kevinvillarroel/
 ├── results/
 │   ├── tablas/           # CSV con unidades y cuatro decimales
 │   └── graficos/         # PNG de 300 DPI
+├── verificaciones/       # PDF manuscrito y cotejo con Python
 └── tests/                # Métodos, unidades, regeneración e informe
 ```
 
@@ -81,6 +82,10 @@ La suite coteja las tablas con el informe y con referencias independientes. Mide
 
 ## Herramientas de IA
 
-- **OpenAI Codex (GPT-6).** Asistió en la transcripción, los algoritmos, el análisis matemático, las pruebas, la redacción, la preparación para publicar y el perfeccionamiento técnico. Los prompts y el alcance de las verificaciones están en el [informe](informe.md#prompts-utilizados).
+- **OpenAI Codex (GPT-6).** Asistió en la transcripción, los algoritmos, el análisis matemático, las pruebas, la redacción, la preparación para publicar, el perfeccionamiento técnico y el cotejo del anexo manuscrito. Los prompts y el alcance de la asistencia se registran en el [informe](informe.md#prompts-utilizados).
 
-El enunciado establece una entrega individual. La autorización docente para presentar este trabajo en pareja y las verificaciones personales de cada integrante quedan pendientes de confirmar.
+El enunciado establece una entrega individual. Queda pendiente confirmar la autorización docente para presentar este trabajo en pareja.
+
+## Respaldo matemático manuscrito
+
+El anexo documenta cálculos representativos efectuados en una tablet con apoyo de una calculadora para el criterio H2. El cotejo indica las magnitudes que coinciden con Python, los pasos inconsistentes y el alcance de cada inciso. La atribución de cálculos a cada integrante queda pendiente de confirmación. [PDF manuscrito](verificaciones/verificaciones_manuales_rodrigo_kevin.pdf) · [Metodología y tabla comparativa](verificaciones/README.md)
