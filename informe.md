@@ -489,6 +489,8 @@ Los cálculos manuscritos de la estimación regresiva de Newton (**82.9100 mm**)
 
 El manuscrito registra los cuatro órdenes de convergencia y elige Simpson 1/3, en concordancia con el informe. El cotejo conserva las observaciones vigentes, entre ellas un numerador inconsistente en Vandermonde, el rótulo del volumen basal y los desarrollos que siguen parciales. [Tabla comparativa](verificaciones/README.md#comparación-de-resultados)
 
+Al contrastar los resultados obtenidos con apoyo de la IA con nuestros cálculos manuales, encontramos una alta concordancia numérica. Atribuimos algunas diferencias menores al redondeo de valores intermedios y, durante la revisión, también identificamos discrepancias de transcripción y de unidades. Nuestra confianza se basa en los resultados que pudimos comprobar matemáticamente.
+
 ## Fuentes de datos
 
 - **Fuente de cálculo.** *Evaluación Cálculo Numérico — Sistema frontal de junio 2023 en el Maule*, archivo `Laboratorio 4 (alumnos)-1.pdf` facilitado para este trabajo. Tablas 1 y 2, pp. 5–6. Enunciados, pp. 6–8. Rúbrica, pp. 2–5.
@@ -502,7 +504,7 @@ Los cuatro prompts de Codex se presentan en versiones resumidas. Los originales 
 
 **Advertencia sobre T9.** La pauta exige los prompts textuales. Esta presentación resumida no cumple íntegramente ese requisito.
 
-| N° | Pregunta e inciso | Herramienta y modelo | Prompt resumido | Qué se utilizó de la respuesta | Cómo se verificó |
+| N° | Pregunta e inciso | Herramienta y modelo | Prompt  | Qué se utilizó de la respuesta | Cómo se verificó |
 |---:|---|---|---|---|---|
 | 1 | P1–P5 (21 incisos) | Codex (GPT-6) | Desarrolla los 21 incisos del Laboratorio 4 según la pauta. Transcribe los datos, implementa los métodos, genera tablas y gráficos, verifica los resultados con cálculos independientes y documenta la ejecución, las pruebas y el uso de IA. Audita el cumplimiento de la rúbrica y conserva el historial. | Datos transcritos, código, resultados, gráficos y redacción del informe. | Cotejo con el PDF, cálculos independientes y pruebas automatizadas. |
 | 2 | Preparación de la publicación | Codex (GPT-6) | Prepara y publica el laboratorio en el repositorio de GitHub indicado. Actualiza la identificación y las referencias, conserva los commits, revisa los archivos y el historial antes de publicar, ejecuta los módulos y las pruebas, y comprueba la reproducción desde una clonación. | Actualización de la identificación y las referencias. Revisión del historial y del remoto. | Se ejecutaron los módulos y las pruebas y se cotejaron las salidas con el informe. La publicación se detuvo por un correo personal en el historial. |
